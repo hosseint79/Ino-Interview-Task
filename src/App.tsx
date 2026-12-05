@@ -1,10 +1,15 @@
 import './App.css'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { Explore } from './components/explore/explore'
+import { Profile } from './components/profile/profile'
 
 function App() {
   return (
-    <>
-      <div className="bg-red-500">Test</div>
-    </>
+    <Routes>
+      <Route path="/" element={<Navigate to="/explore" replace />} />
+      <Route path="/explore" element={<Explore />} />
+      <Route path="/profile" element={<Profile />} />
+    </Routes>
   )
 }
 
