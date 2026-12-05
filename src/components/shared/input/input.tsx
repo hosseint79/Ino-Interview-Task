@@ -6,7 +6,7 @@ const Input = (properties: InputProps) => {
   return (
     <input
       type={type}
-      className={`h-11 w-full rounded-ino-control border bg-ino-surface px-4 py-2 text-base text-ino-text shadow-sm placeholder:text-ino-text-muted transition-colors focus:border-ino-purple focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+      className={`body-md-r h-11 w-full rounded-xl border border-border-primary bg-background-secondary px-4 py-2 text-text-primary shadow-sm placeholder:text-text-muted transition-colors focus:border-primary-500 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       {...props}
     />
   )

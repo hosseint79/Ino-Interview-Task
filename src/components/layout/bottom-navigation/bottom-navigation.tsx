@@ -9,14 +9,14 @@ const BottomNavigation = () => {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-4 z-30">
       <Container>
-        <div className="mx-auto max-w-64 rounded-ino-pill border bg-ino-surface/90 shadow-ino-floating backdrop-blur-xl">
+        <div className="mx-auto max-w-64 rounded-full border border-border-secondary bg-background-secondary/90 shadow-soft backdrop-blur-xl">
           <div className="relative mx-auto grid w-full grid-cols-2 py-1.5">
             <span
               aria-hidden="true"
               className="absolute inset-y-1.5 left-0 w-1/2 px-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(${activeIndex * 100}%)` }}
             >
-              <span className="block h-full rounded-ino-pill bg-ino-surface-muted" />
+              <span className="block h-full rounded-full bg-primary-50" />
             </span>
             {[
               { to: '/explore', label: 'Explore', Icon: CompassIcon },
@@ -26,8 +26,8 @@ const BottomNavigation = () => {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-ino-pill text-xs font-medium focus-visible:outline-none ${
-                    isActive ? 'text-ino-purple' : 'text-ino-text-muted'
+                  `body-xs-m relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full ${
+                    isActive ? 'text-primary-500' : 'text-text-secondary'
                   }`
                 }
               >

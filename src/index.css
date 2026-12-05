@@ -1,46 +1,28 @@
 @import 'tailwindcss';
 
-@theme {
-  /* Brand colours derived from the INO heart mark. */
-  --color-ino-canvas: #fdf9fb;
-  --color-ino-surface: #ffffff;
-  --color-ino-surface-muted: #f7f0f5;
-  --color-ino-text: #1d1320;
-  --color-ino-text-muted: #756b78;
-  --color-ino-border: #e8dfe7;
-  --color-ino-border-strong: #d6c7d4;
-  --color-ino-pink: #ec0cac;
-  --color-ino-purple: #6c24ca;
-  --color-ino-blue: #162296;
-  --color-ino-cyan: #13bde9;
-
-  --radius-ino-control: 0.75rem;
-  --radius-ino-card: 1rem;
-  --radius-ino-pill: 9999px;
-
-  --shadow-ino-card: 0 10px 30px rgb(61 31 67 / 8%);
-  --shadow-ino-floating: 0 12px 32px rgb(48 21 58 / 14%);
-}
+@import './styles/typography.css';
+@import './styles/light.css';
+@import './styles/dark.css';
 
 @layer base {
   html {
-    background: var(--color-ino-canvas);
+    background: var(--color-background-primary);
   }
 
   body {
     min-width: 320px;
     min-height: 100svh;
-    background: var(--color-ino-canvas);
-    color: var(--color-ino-text);
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-poppins);
   }
 
   * {
-    border-color: var(--color-ino-border);
+    border-color: var(--color-border-primary);
   }
 
   :focus-visible {
-    outline: px solid var(--color-ino-purple);
+    outline: 2px solid var(--color-primary-500);
     outline-offset: 2px;
   }
 }

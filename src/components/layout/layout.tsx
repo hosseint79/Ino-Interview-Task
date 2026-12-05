@@ -6,8 +6,8 @@ const Layout = (properties: LayoutProperties) => {
   const { children } = properties
 
   return (
-    <main className="min-h-svh bg-ino-canvas">
-      <Container className="pb-24">
+    <main className="min-h-svh bg-background-primary pb-[64px]">
+      <Container>
         {children} <BottomNavigation />
       </Container>
     </main>

@@ -1,0 +1,56 @@
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background-primary: #17121c;
+  --color-background-secondary: #261e2d;
+  --color-text-primary: #f5eff8;
+  --color-text-secondary: #c9bdce;
+  --color-text-muted: #b7aabc;
+  --color-border-primary: #5b5061;
+  --color-border-secondary: #46394c;
+
+  --color-primary-50: #39264c;
+  --color-primary-100: #49305f;
+  --color-primary-200: #5c3978;
+  --color-primary-300: #8052a5;
+  --color-primary-400: #ac7cda;
+  --color-primary-500: #d3b1ff;
+  --color-primary-600: #dfc7ff;
+  --color-primary-700: #eadbff;
+  --color-primary-800: #f1e7ff;
+  --color-primary-900: #f8f2ff;
+
+  --color-success-50: #102d24;
+  --color-success-100: #164235;
+  --color-success-200: #1d5a48;
+  --color-success-300: #28775e;
+  --color-success-400: #3a9878;
+  --color-success-500: #6ee7b7;
+  --color-success-600: #91edca;
+  --color-success-700: #b1f3db;
+  --color-success-800: #d1f8e9;
+  --color-success-900: #ecfdf5;
+
+  --color-warning-50: #392b10;
+  --color-warning-100: #503b11;
+  --color-warning-200: #6b4c12;
+  --color-warning-300: #8a6218;
+  --color-warning-400: #b48224;
+  --color-warning-500: #fcd34d;
+  --color-warning-600: #fddd75;
+  --color-warning-700: #fde69a;
+  --color-warning-800: #fef0bf;
+  --color-warning-900: #fffbeb;
+
+  --color-danger-50: #401d22;
+  --color-danger-100: #59252b;
+  --color-danger-200: #773138;
+  --color-danger-300: #9c4148;
+  --color-danger-400: #cf6269;
+  --color-danger-500: #fca5a5;
+  --color-danger-600: #fdbcbc;
+  --color-danger-700: #fecaca;
+  --color-danger-800: #fee2e2;
+  --color-danger-900: #fef2f2;
+
+  --shadow-soft: 0 4px 20px rgb(0 0 0 / 30%);
+}

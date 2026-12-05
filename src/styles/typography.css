@@ -1,0 +1,77 @@
+@utility body-lg-r {
+  font-family: var(--font-poppins);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+@utility body-lg-m {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  font-size: 18px;
+}
+
+@utility body-lg-s {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+@utility body-md-r {
+  font-family: var(--font-poppins);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+@utility body-md-m {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@utility body-md-s {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+@utility body-md-b {
+  font-family: var(--font-poppins);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+@utility body-sm-r {
+  font-family: var(--font-poppins);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+@utility body-sm-m {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+@utility body-sm-s {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@utility body-xs-r {
+  font-family: var(--font-poppins);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+@utility body-xs-m {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+@utility body-xs-s {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  font-size: 12px;
+}

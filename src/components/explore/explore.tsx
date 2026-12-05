@@ -3,7 +3,7 @@ import { Skeleton } from '../shared/skeleton/skeleton'
 
 const Explore = () => (
   <div className="w-full">
-    <div className="sticky top-0 z-10 bg-ino-canvas/95 py-3 backdrop-blur-sm">
+    <div className="sticky top-0 z-10 bg-background-primary/95 py-3 backdrop-blur-sm">
       <ExploreSearch />
     </div>
     <div className="grid grid-cols-3 gap-3 pt-4 pb-8 md:grid-cols-4">
