@@ -9,14 +9,14 @@ const BottomNavigation = () => {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-4 z-30">
       <Container>
-        <div className="mx-auto max-w-64 rounded-full bg-white/80 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+        <div className="mx-auto max-w-64 rounded-ino-pill border bg-ino-surface/90 shadow-ino-floating backdrop-blur-xl">
           <div className="relative mx-auto grid w-full grid-cols-2 py-1.5">
             <span
               aria-hidden="true"
               className="absolute inset-y-1.5 left-0 w-1/2 px-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(${activeIndex * 100}%)` }}
             >
-              <span className="block h-full rounded-full bg-zinc-100" />
+              <span className="block h-full rounded-ino-pill bg-ino-surface-muted" />
             </span>
             {[
               { to: '/explore', label: 'Explore', Icon: CompassIcon },
@@ -26,8 +26,8 @@ const BottomNavigation = () => {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-600 ${
-                    isActive ? 'text-zinc-950' : 'text-zinc-500'
+                  `relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-ino-pill text-xs font-medium focus-visible:outline-none ${
+                    isActive ? 'text-ino-purple' : 'text-ino-text-muted'
                   }`
                 }
               >

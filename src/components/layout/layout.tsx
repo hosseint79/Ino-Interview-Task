@@ -6,11 +6,11 @@ const Layout = (properties: LayoutProperties) => {
   const { children } = properties
 
   return (
-    <>
-      <Container className="bg-red-50 pb-24">
+    <main className="min-h-svh bg-ino-canvas">
+      <Container className="pb-24">
         {children} <BottomNavigation />
       </Container>
-    </>
+    </main>
   )
 }
 

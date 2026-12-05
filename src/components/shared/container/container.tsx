@@ -7,7 +7,7 @@ const Container = ({
 }: ContainerProperties) => {
   return (
     <div
-      className={`mx-auto w-full max-w-5xl px-3 sm:px-6 lg:px-8 ${className}`}
+      className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}
       {...props}
     >
       {children}

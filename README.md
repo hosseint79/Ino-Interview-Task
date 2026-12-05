@@ -1,32 +1,46 @@
-# React + TypeScript + Vite
+# INO Explore
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This project is a React + TypeScript implementation of the INO Explore
+assessment. The Explore page currently includes a replaceable Mock API layer
+for feed retrieval, debounced search, category filtering, URL synchronization,
+pagination, and explicit loading, empty, and error states.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Search and Mock API design
+
+The UI does not import seed data directly. It calls
+`src/services/mock-explore-api.ts`, whose `getExploreFeed` contract accepts
+`page`, `pageSize`, `query`, `category`, and an optional `AbortSignal`. This is
+the boundary to replace with a real HTTP client later; the Explore components
+do not need to change when that happens.
+
+Search matches content captions, creator names/handles, product titles,
+brands, and categories. The input is debounced by 300ms and the active query
+is stored in the URL as `q`; category is stored as `category`. Requests are
+cancelled and guarded by a request id so an older response cannot replace a
+newer search. Load-more results are deduplicated by content id.
+
+The deterministic seed contains 20 content items, 30 products, and 8 creators.
+The mock request includes a small latency so loading behavior can be reviewed
+without introducing a backend server.
+
+## Scope and next integration points
+
+This mock service is intentionally in-memory for the assessment. A production
+adapter can implement the same `getExploreFeed` contract with `fetch` or a
+query library. Mutation endpoints for optimistic like/save updates and the
+periodic price-event subscription are the next data-layer extensions.
+
+## AI assistance
+
+AI assistance was used to scaffold and review the mock data-flow implementation.
+The final code, behavior, trade-offs, and integration remain the author's
+responsibility.

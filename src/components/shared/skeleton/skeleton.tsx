@@ -5,7 +5,7 @@ const Skeleton = ({ className = '', ...props }: ComponentPropsWithRef<'div'>) =>
     <div
       {...props}
       aria-hidden="true"
-      className={`animate-pulse rounded-md bg-zinc-200 motion-reduce:animate-none ${className}`}
+      className={`animate-pulse rounded-ino-card bg-ino-surface-muted motion-reduce:animate-none ${className}`}
     />
   )
 }

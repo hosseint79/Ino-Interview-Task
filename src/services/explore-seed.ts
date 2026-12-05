@@ -1,0 +1,78 @@
+import type { Content, Creator, Product } from './explore-types'
+
+export const creators: Creator[] = [
+  { id: 'creator-01', name: 'Sahar Kh.', handle: '@saharstudio', initials: 'SK' },
+  { id: 'creator-02', name: 'Mina Ro.', handle: '@minaro', initials: 'MR' },
+  { id: 'creator-03', name: 'Nika F.', handle: '@nikaf', initials: 'NF' },
+  { id: 'creator-04', name: 'Darya V.', handle: '@daryav', initials: 'DV' },
+  { id: 'creator-05', name: 'Elina K.', handle: '@elinak', initials: 'EK' },
+  { id: 'creator-06', name: 'Ava N.', handle: '@avan', initials: 'AN' },
+  { id: 'creator-07', name: 'Roya J.', handle: '@royaj', initials: 'RJ' },
+  { id: 'creator-08', name: 'Tina M.', handle: '@tinamood', initials: 'TM' },
+]
+
+const productTemplates = [
+  ['Twist satin bag', 'Mara Studio', 'Style', 189, '#f4d0c8'],
+  ['Mellow knit set', 'Onda', 'Style', 124, '#b6b5eb'],
+  ['Cloud espresso set', 'Casa Nika', 'Home', 68, '#f6e8d1'],
+  ['Muse ankle boot', 'Darya Objects', 'Style', 210, '#d9d4c8'],
+  ['Arc table lamp', 'Lumen Lab', 'Home', 146, '#d7e4dc'],
+  ['Nova bomber', 'Avenue 06', 'Style', 275, '#f0c1ba'],
+  ['Marea vase', 'Roya Form', 'Home', 94, '#b9dbed'],
+  ['Lemon mini bag', 'Tina Goods', 'Style', 159, '#f7eba4'],
+  ['Soft focus blush', 'Nika Beauty', 'Beauty', 36, '#f3c1c7'],
+  ['Orbit headphones', 'Ava Audio', 'Tech', 220, '#c6c2d8'],
+] as const
+
+export const products: Product[] = Array.from({ length: 30 }, (_, index) => {
+  const template = productTemplates[index % productTemplates.length]
+  const [title, brand, category, price, color] = template
+  const stockStatus: Product['stockStatus'] = index % 9 === 0 ? 'out-of-stock' : index % 4 === 0 ? 'low-stock' : 'in-stock'
+
+  return {
+    id: `product-${String(index + 1).padStart(2, '0')}`,
+    title: index < productTemplates.length ? title : `${title} ${Math.floor(index / productTemplates.length) + 1}`,
+    brand,
+    category,
+    price: price + (index % 3) * 7,
+    currency: 'USD',
+    stockStatus,
+    color,
+  }
+})
+
+const captions = [
+  'An evening uniform, softened by candlelight.',
+  'Colour therapy for a slow Sunday.',
+  'A perfect little pause between plans.',
+  'Found the shoes that make every walk cinematic.',
+  'Small rituals that make the desk feel like mine.',
+  'Just in: the jacket I cannot stop reaching for.',
+  'The kind of blue that starts conversations.',
+  'One bright thing for the grey-day edit.',
+  'A little glow for the everyday routine.',
+  'The headphones that made my commute feel private.',
+  'A texture worth building a room around.',
+  'Three details that make this look feel finished.',
+  'Keeping it simple, keeping it interesting.',
+  'A warm layer for the first cool morning.',
+  'The object I reach for before coffee.',
+  'Quiet colour, strong silhouette.',
+  'Weekend plans, packed in one small bag.',
+  'Proof that practical can still feel personal.',
+  'A small upgrade with a very big mood.',
+  'This is your sign to wear the bright thing.',
+]
+
+export const content: Content[] = captions.map((caption, index) => ({
+  id: `content-${String(index + 1).padStart(2, '0')}`,
+  creatorId: creators[index % creators.length].id,
+  caption,
+  mediaType: index % 5 === 0 ? 'video' : 'image',
+  mediaColor: products[index % products.length].color,
+  publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
+  likeCount: 620 + index * 137,
+  isLiked: index % 6 === 0,
+  isSaved: index % 7 === 0,
+  productIds: [products[index % products.length].id, products[(index + 10) % products.length].id],
+}))
