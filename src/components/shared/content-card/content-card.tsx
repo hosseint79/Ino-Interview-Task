@@ -1,10 +1,13 @@
 import { ImageIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { mockExploreApi } from '../../../services/mock-explore-api'
 import { Like } from './like/like'
 import { Mark } from './mark/mark'
 
 type ContentCardProps = {
   contentId: string
+  productId?: string
   imageUrl?: string
   imageAlt?: string
   creatorName: string
@@ -21,28 +24,32 @@ type ContentCardProps = {
 }
 
 const ContentCard = ({
-  contentId, imageUrl, imageAlt = '', price, currency, caption,
+  contentId, productId, imageUrl, imageAlt = '', price, currency, caption,
   likeCount = 0, saveCount = 0, isLiked = false, isSaved = false,
   products,
 }: ContentCardProps) => {
   const priceRef = useRef<HTMLDivElement>(null)
-  const previousPrice = useRef(price)
-
   useEffect(() => {
-    const changed = previousPrice.current !== undefined && price !== undefined && previousPrice.current !== price
-    previousPrice.current = price
-    if (!changed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const animation = priceRef.current?.animate(
-      [{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }, { backgroundColor: 'rgba(108, 36, 202, 0.9)' }, { backgroundColor: 'rgba(0, 0, 0, 0.6)' }],
-      { duration: 900, easing: 'ease-in-out' },
-    )
-    return () => animation?.cancel()
-  }, [price])
+    let animation: Animation | undefined
+    const unsubscribe = mockExploreApi.subscribeToPriceEvents(event => {
+      if (event.productId !== productId || event.previousPrice !== price || event.price === price || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      animation?.cancel()
+      animation = priceRef.current?.animate(
+        [{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }, { backgroundColor: 'rgba(108, 36, 202, 0.9)' }, { backgroundColor: 'rgba(0, 0, 0, 0.6)' }],
+        { duration: 900, easing: 'ease-in-out' },
+      )
+    })
+    return () => { unsubscribe(); animation?.cancel() }
+  }, [productId, price])
 
   return (
     <article className="overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary text-text-primary shadow-soft">
-      <div className="relative aspect-square overflow-hidden bg-primary-900 text-white">
+      <div className="relative isolate aspect-square overflow-hidden bg-primary-900 text-white">
+        <Link
+          to={`/content/${contentId}`}
+          aria-label={`View ${caption}`}
+          className="absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+        />
         {imageUrl ? (
           <img src={imageUrl} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         ) : (
@@ -57,8 +64,8 @@ const ContentCard = ({
           </div>
         )}
         <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} />
-        <div className="absolute inset-x-0 bottom-0 p-3">
-          <div className="flex items-center gap-1">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3">
+          <div className="pointer-events-auto flex w-fit items-center gap-1">
             <Like contentId={contentId} isLiked={isLiked} likeCount={likeCount} />
           </div>
           <div className="h-10">

@@ -8,7 +8,7 @@ const interactionState = new Map<string, Pick<Content, 'likeCount' | 'isLiked' |
 const livePrices = new Map(products.map(product => [product.id, product.price]))
 const priceListeners = new Set<(event: PriceEvent) => void>()
 let priceIndex = 0
-let priceCursor = 0
+let priceTimer: ReturnType<typeof setInterval> | undefined
 
 const normalize = (value: string | undefined) =>
   value?.trim().toLocaleLowerCase() ?? ''
@@ -64,28 +64,17 @@ const updatePrice = (productId: string) => {
   priceListeners.forEach(listener => listener(event))
 }
 
-const updateThreePrices = (items: ExploreItem[]) => {
-  const productIds = [
-    ...new Set(items.flatMap(item => item.products.slice(0, 1).map(product => product.id))),
-  ]
-  if (productIds.length === 0) return
-
-  // Keep the first card visibly live on every response, then rotate two more
-  // products so the rest of the feed also receives price changes over time.
-  const [firstProductId, ...rotatingProductIds] = productIds
-  updatePrice(firstProductId)
-
-  const updateCount = Math.min(2, rotatingProductIds.length)
-  for (let offset = 0; offset < updateCount; offset += 1) {
-    updatePrice(rotatingProductIds[(priceCursor + offset) % rotatingProductIds.length])
-  }
-  priceCursor += updateCount
-}
-
 const subscribeToPriceEvents = (listener: (event: PriceEvent) => void) => {
   priceListeners.add(listener)
+  priceTimer ??= setInterval(() => {
+    updatePrice(products[priceIndex % products.length].id)
+  }, 30_000)
   return () => {
     priceListeners.delete(listener)
+    if (priceListeners.size === 0) {
+      clearInterval(priceTimer)
+      priceTimer = undefined
+    }
   }
 }
 
@@ -164,7 +153,6 @@ const getExploreFeed = async ({
 
   const start = (page - 1) * pageSize
   const items = filtered.slice(start, start + pageSize)
-  updateThreePrices(items)
 
   return {
     items: structuredClone(items).map(item => ({
@@ -181,6 +169,14 @@ const getExploreFeed = async ({
   }
 }
 
+const getContent = async (contentId: string, signal?: AbortSignal): Promise<ExploreItem> => {
+  await wait(REQUEST_DELAY, signal)
+  const source = content.find(item => item.id === contentId)
+  if (!source) throw new Error('Content was not found.')
+
+  return structuredClone(createExploreItem(source))
+}
+
 const getSavedContent = async (): Promise<ExploreItem[]> => {
   await wait(REQUEST_DELAY)
   return structuredClone(
@@ -192,6 +188,7 @@ const getSavedContent = async (): Promise<ExploreItem[]> => {
 
 export const mockExploreApi: ExploreApi = {
   getExploreFeed,
+  getContent,
   getSavedContent,
   toggleLike: async (contentId, liked) => {
     const result = await updateInteraction(contentId, liked, 'like')

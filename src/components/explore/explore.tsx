@@ -56,6 +56,7 @@ const Explore = () => {
             <ContentCard
               key={item.id}
               contentId={item.id}
+              productId={product?.id}
               creatorName={item.creator.name}
               publishedAt={item.publishedAt}
               caption={item.caption}

@@ -61,7 +61,7 @@ const Mark = ({ contentId, isSaved, saveCount }: MarkProps) => {
   }
 
   return (
-    <div className="absolute right-2 top-2 flex flex-col items-end">
+    <div className="absolute right-2 top-2 z-20 flex flex-col items-end">
       <button
         type="button"
         aria-label={optimistic.isSaved ? 'Remove from saved' : 'Save'}
