@@ -10,7 +10,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
-import { useExploreFeed } from '../../explore/use-explore-feed'
+import { useExploreFeed } from '../../../services/apis/explore/explore.api'
 import { mockExploreApi } from '../../../services/mock-explore-api'
 import { ContentReel } from './content-reel'
 import { useReelNavigation } from './use-reel-navigation'

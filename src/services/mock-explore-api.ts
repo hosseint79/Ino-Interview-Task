@@ -1,14 +1,13 @@
 import { content, creators, products } from './explore-seed'
-import type { Content, ExploreApi, ExploreItem, ExplorePage, ExploreQuery, PriceEvent } from './explore-types'
+import type { Content, ExploreApi, ExploreItem, ExplorePage, ExploreQuery } from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350
 
 const interactionState = new Map<string, Pick<Content, 'likeCount' | 'isLiked' | 'saveCount' | 'isSaved'>>()
 const livePrices = new Map(products.map(product => [product.id, product.price]))
-const priceListeners = new Set<(event: PriceEvent) => void>()
 let priceIndex = 0
-let priceTimer: ReturnType<typeof setInterval> | undefined
+let priceCursor = 0
 
 const normalize = (value: string | undefined) =>
   value?.trim().toLocaleLowerCase() ?? ''
@@ -60,22 +59,22 @@ const updatePrice = (productId: string) => {
   const previousPrice = livePrices.get(product.id) ?? product.price
   const price = Math.max(1, previousPrice + (priceIndex % 3 === 0 ? -3 : 4))
   livePrices.set(product.id, price)
-  const event = { productId: product.id, previousPrice, price }
-  priceListeners.forEach(listener => listener(event))
 }
 
-const subscribeToPriceEvents = (listener: (event: PriceEvent) => void) => {
-  priceListeners.add(listener)
-  priceTimer ??= setInterval(() => {
-    updatePrice(products[priceIndex % products.length].id)
-  }, 30_000)
-  return () => {
-    priceListeners.delete(listener)
-    if (priceListeners.size === 0) {
-      clearInterval(priceTimer)
-      priceTimer = undefined
-    }
+const updateResponsePrices = (items: ExploreItem[]) => {
+  const productIds = [
+    ...new Set(items.flatMap(item => item.products.slice(0, 1).map(product => product.id))),
+  ]
+  if (productIds.length === 0) return
+
+  updatePrice(productIds[0])
+
+  const rotatingProductIds = productIds.slice(1)
+  const updateCount = Math.min(2, rotatingProductIds.length)
+  for (let offset = 0; offset < updateCount; offset += 1) {
+    updatePrice(rotatingProductIds[(priceCursor + offset) % rotatingProductIds.length])
   }
+  priceCursor += updateCount
 }
 
 const updateInteraction = async <K extends 'like' | 'save'>(
@@ -153,6 +152,7 @@ const getExploreFeed = async ({
 
   const start = (page - 1) * pageSize
   const items = filtered.slice(start, start + pageSize)
+  updateResponsePrices(items)
 
   return {
     items: structuredClone(items).map(item => ({
@@ -198,5 +198,4 @@ export const mockExploreApi: ExploreApi = {
     const result = await updateInteraction(contentId, saved, 'save')
     return { saveCount: result.saveCount, isSaved: result.isSaved }
   },
-  subscribeToPriceEvents,
 }

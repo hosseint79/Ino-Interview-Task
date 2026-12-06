@@ -1,16 +1,14 @@
 import { ExploreHeader } from './explore-header/explore-header'
-import { Skeleton } from '../shared/skeleton/skeleton'
-import { useEffect, useRef } from 'react'
-import { useExploreFeed } from './use-explore-feed'
-import { useSearchParams } from 'react-router-dom'
-import { ContentCard } from '../shared/content-card/content-card'
+import { useExploreHook } from './explore.hooks'
 import { Container } from '../shared/container/container'
+import { ExploreError, ExploreEmpty } from './explore.feedbacks'
+import { ExploreLoadMore } from './explore-load-more/explore-load-more'
+import { ExploreGrid } from './explore-grid/explore-grid'
 
 const Explore = () => {
-  const [searchParams] = useSearchParams()
-  const query = searchParams.get('query') ?? ''
-  const category = searchParams.get('category') ?? ''
   const {
+    items,
+    sentinelRef,
     data,
     isPending,
     isError,
@@ -20,89 +18,22 @@ const Explore = () => {
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = useExploreFeed(query, category)
-  const sentinelRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current
-    if (
-      !sentinel ||
-      !hasNextPage ||
-      isFetching ||
-      isFetchNextPageError ||
-      typeof IntersectionObserver === 'undefined'
-    )
-      return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) void fetchNextPage()
-      },
-      { rootMargin: '200px' },
-    )
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [fetchNextPage, hasNextPage, isFetching, isFetchNextPageError])
-
-  const items = data?.pages.flatMap(page => page.items) ?? []
-
-  console.log('Explore items:', items)
+  } = useExploreHook()
 
   return (
     <div className="w-full">
       <ExploreHeader />
       <Container>
-        <div className="grid-cols-2 grid gap-3 pt-4 pb-8 md:grid-cols-4">
-          {items.map(item => {
-            const product = item.products[0]
-            return (
-              <ContentCard
-                key={item.id}
-                contentId={item.id}
-                productId={product?.id}
-                creatorName={item.creator.name}
-                publishedAt={item.publishedAt}
-                caption={item.caption}
-                price={product ? product.price : undefined}
-                currency={product?.currency}
-                likeCount={item.likeCount}
-                saveCount={item.saveCount}
-                isLiked={item.isLiked}
-                isSaved={item.isSaved}
-              />
-            )
-          })}
-          {(isPending || isFetchingNextPage) &&
-            Array.from({ length: 8 }, (_, index) => (
-              <Skeleton key={index} className="h-[300px] w-full" />
-            ))}
-        </div>
-        {isPending && <p role="status">Loading content…</p>}
-        {isError && !data && (
-          <div role="alert">
-            Could not load content.{' '}
-            <button className="underline" onClick={() => void refetch()}>
-              Try again
-            </button>
-          </div>
-        )}
-        {data && items.length === 0 && (
-          <p>No content found. Try another category or search.</p>
-        )}
-        {isFetchNextPageError && (
-          <p role="alert">Could not load more content.</p>
-        )}
-        {hasNextPage && (
-          <button
-            className="mb-6 underline"
-            disabled={isFetching}
-            onClick={() => void fetchNextPage()}
-          >
-            {isFetchingNextPage
-              ? 'Loading…'
-              : isFetchNextPageError
-              ? 'Try again'
-              : 'Load more'}
-          </button>
+        <ExploreGrid items={items} isLoading={isPending || isFetchingNextPage} />
+        {isError && !data && <ExploreError onRetry={() => void refetch()} />}
+        {data && items.length === 0 && <ExploreEmpty />}
+        {(hasNextPage || isFetchNextPageError) && (
+          <ExploreLoadMore
+            isFetching={isFetching}
+            isLoading={isFetchingNextPage}
+            isError={isFetchNextPageError}
+            onLoadMore={() => void fetchNextPage()}
+          />
         )}
         <div ref={sentinelRef} aria-hidden="true" />
       </Container>
