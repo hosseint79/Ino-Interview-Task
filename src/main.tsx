@@ -7,7 +7,7 @@ import App from './App.tsx'
 import { queryClient } from './app/query-client.ts'
 import { ThemeProvider } from './contexts/theme/theme-context.tsx'
 import { initializeTheme } from './contexts/theme/theme.ts'
-import { ContentModalProvider } from './components/content-detail/content-modal/content-modal-context'
+import { ContentModalProvider } from './contexts/content-modal/content-modal-context'
 
 const initialTheme = initializeTheme()
 

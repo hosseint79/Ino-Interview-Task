@@ -1,5 +1,7 @@
+import type { ExploreItem } from '../../../services/explore-types'
+
 interface ContentModalProperties {
-  initialContentId: string
+  item: ExploreItem
   onClose: () => void
 }
 export type { ContentModalProperties }

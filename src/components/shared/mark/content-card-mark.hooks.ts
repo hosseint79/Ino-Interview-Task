@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { startTransition, useOptimistic } from 'react'
-import { useSaveMutation } from '../../../../services/apis/content/content.api'
-import type { ExploreItem } from '../../../../services/explore-types'
+import { useSaveMutation } from '../../../services/apis/content/content.api'
+import type { ExploreItem } from '../../../services/explore-types'
 import type { MarkProperties } from './content-card-mark.types'
 import {
   updateContentMark,

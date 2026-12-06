@@ -12,6 +12,7 @@ const ProfileMarksGrid = (properties: ProfileMarksGridProperties) => {
       {marks.map(mark => (
         <ContentCard
           key={mark.id}
+          item={mark}
           contentId={mark.id}
           creatorName={mark.creator.name}
           publishedAt={mark.publishedAt}

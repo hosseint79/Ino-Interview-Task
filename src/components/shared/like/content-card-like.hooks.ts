@@ -4,8 +4,8 @@ import type {
   ExploreItem,
   ExplorePage,
   Content,
-} from '../../../../services/explore-types'
-import { useLikeMutation } from '../../../../services/apis/content/content.api'
+} from '../../../services/explore-types'
+import { useLikeMutation } from '../../../services/apis/content/content.api'
 import type { LikeProperties } from './content-card-like.types'
 
 export const useContentCardLike = (properties: LikeProperties) => {

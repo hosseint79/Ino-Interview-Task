@@ -1,12 +1,13 @@
 import { ImageIcon } from '@phosphor-icons/react'
-import { useContentModal } from '../../content-detail/content-modal/use-content-modal'
+import { useContentModal } from '../../../contexts/content-modal/use-content-modal'
 import { ContentCardPrice } from './content-card-price/content-card-price'
 import type { ContentCardProperties } from './content-card.types'
-import { Like } from './content-card-like/content-card-like'
-import { Mark } from './content-card-mark/content-card-mark'
+import { Like } from '../like/content-card-like'
+import { Mark } from '../mark/content-card-mark'
 
 const ContentCard = (properties: ContentCardProperties) => {
   const {
+    item,
     contentId,
     imageUrl,
     imageAlt = '',
@@ -26,7 +27,7 @@ const ContentCard = (properties: ContentCardProperties) => {
       <div className="relative isolate aspect-square overflow-hidden bg-violet-50 text-white">
         <button
           type="button"
-          onClick={() => openContent(contentId)}
+          onClick={() => openContent(item)}
           aria-label={`View ${caption}`}
           className="absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
         />
