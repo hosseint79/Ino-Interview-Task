@@ -13,6 +13,11 @@ const ContentDetails = (propeties: ContentDetailsProperties) => {
       className="relative min-h-full w-full overflow-hidden text-white"
       style={{ backgroundColor: item.mediaColor }}
     >
+      <img
+        src={item.mediaUrl}
+        alt={`${item.creator.name}: ${item.caption}`}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-black/30" />
       <div
         className="absolute inset-0 flex items-center justify-center text-white/80"

@@ -1,5 +1,3 @@
-
-
 interface ExploreGridProperties {
   items: ExploreItem[]
   isLoading: boolean

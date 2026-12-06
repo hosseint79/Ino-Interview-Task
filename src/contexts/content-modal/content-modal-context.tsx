@@ -7,10 +7,13 @@ const ContentModalProvider = ({ children }: { children: ReactNode }) => {
   const [item, setItem] = useState<ExploreItem | null>(null)
   const queryClient = useQueryClient()
 
-  const open = useCallback((selected: ExploreItem) => {
-    queryClient.setQueryData(['content', selected.id], selected)
-    setItem(selected)
-  }, [queryClient])
+  const open = useCallback(
+    (selected: ExploreItem) => {
+      queryClient.setQueryData(['content', selected.id], selected)
+      setItem(selected)
+    },
+    [queryClient],
+  )
 
   return (
     <ContentModalContext.Provider value={open}>

@@ -1,5 +1,3 @@
-
-
 interface ContentCardProperties {
   item: ExploreItem
   contentId: string

@@ -1,11 +1,19 @@
 import { content, creators, products } from './explore-seed'
-import type { Content, ExploreApi, ExplorePage, ExploreQuery } from './explore-types'
+import type {
+  Content,
+  ExploreApi,
+  ExplorePage,
+  ExploreQuery,
+} from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350
 const PRICE_UPDATE_INTERVAL = 10_000
 
-const interactionState = new Map<string, Pick<Content, 'likeCount' | 'isLiked' | 'saveCount' | 'isSaved'>>()
+const interactionState = new Map<
+  string,
+  Pick<Content, 'likeCount' | 'isLiked' | 'saveCount' | 'isSaved'>
+>()
 const livePrices = new Map(products.map(product => [product.id, product.price]))
 let priceIndex = 0
 let priceCursor = 0
@@ -70,7 +78,9 @@ const updateScheduledPrices = () => {
   const rotatingProducts = products.slice(1)
   const updateCount = Math.min(2, rotatingProducts.length)
   for (let offset = 0; offset < updateCount; offset += 1) {
-    updatePrice(rotatingProducts[(priceCursor + offset) % rotatingProducts.length].id)
+    updatePrice(
+      rotatingProducts[(priceCursor + offset) % rotatingProducts.length].id,
+    )
   }
   priceCursor += updateCount
 }
@@ -97,7 +107,10 @@ const updateInteraction = async <K extends 'like' | 'save'>(
   await wait(350)
   // Keep one deterministic failure available so the UI rollback path is easy
   // to verify while working with the mock.
-  if ((type === 'like' && contentId === 'content-13') || (type === 'save' && contentId === 'content-17')) {
+  if (
+    (type === 'like' && contentId === 'content-13') ||
+    (type === 'save' && contentId === 'content-17')
+  ) {
     throw new Error('Mock interaction failed.')
   }
   const source = content.find(item => item.id === contentId)
@@ -108,17 +121,26 @@ const updateInteraction = async <K extends 'like' | 'save'>(
     saveCount: source.saveCount,
     isSaved: source.isSaved,
   }
-  const next = type === 'like'
-    ? {
-        ...previous,
-        isLiked: enabled,
-        likeCount: Math.max(0, previous.likeCount + (enabled === previous.isLiked ? 0 : enabled ? 1 : -1)),
-      }
-    : {
-        ...previous,
-        isSaved: enabled,
-        saveCount: Math.max(0, previous.saveCount + (enabled === previous.isSaved ? 0 : enabled ? 1 : -1)),
-      }
+  const next =
+    type === 'like'
+      ? {
+          ...previous,
+          isLiked: enabled,
+          likeCount: Math.max(
+            0,
+            previous.likeCount +
+              (enabled === previous.isLiked ? 0 : enabled ? 1 : -1),
+          ),
+        }
+      : {
+          ...previous,
+          isSaved: enabled,
+          saveCount: Math.max(
+            0,
+            previous.saveCount +
+              (enabled === previous.isSaved ? 0 : enabled ? 1 : -1),
+          ),
+        }
   interactionState.set(contentId, next)
   return next
 }
@@ -133,7 +155,12 @@ const getExploreFeed = async ({
   startPriceUpdates()
   await wait(REQUEST_DELAY, signal)
 
-  if (!Number.isInteger(page) || page < 1 || !Number.isInteger(pageSize) || pageSize < 1) {
+  if (
+    !Number.isInteger(page) ||
+    page < 1 ||
+    !Number.isInteger(pageSize) ||
+    pageSize < 1
+  ) {
     throw new Error('Page and page size must be positive integers.')
   }
 
@@ -181,7 +208,10 @@ const getExploreFeed = async ({
   }
 }
 
-const getContent = async (contentId: string, signal?: AbortSignal): Promise<ExploreItem> => {
+const getContent = async (
+  contentId: string,
+  signal?: AbortSignal,
+): Promise<ExploreItem> => {
   await wait(REQUEST_DELAY, signal)
   const source = content.find(item => item.id === contentId)
   if (!source) throw new Error('Content was not found.')
@@ -192,9 +222,7 @@ const getContent = async (contentId: string, signal?: AbortSignal): Promise<Expl
 const getSavedContent = async (): Promise<ExploreItem[]> => {
   await wait(REQUEST_DELAY)
   return structuredClone(
-    content
-      .map(createExploreItem)
-      .filter(item => item.isSaved),
+    content.map(createExploreItem).filter(item => item.isSaved),
   )
 }
 

@@ -1,6 +1,8 @@
 import { createContext, useContext } from 'react'
 
-const ContentModalContext = createContext<((item: ExploreItem) => void) | null>(null)
+const ContentModalContext = createContext<((item: ExploreItem) => void) | null>(
+  null,
+)
 
 const useContentModal = () => {
   const open = useContext(ContentModalContext)

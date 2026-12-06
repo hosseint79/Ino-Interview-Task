@@ -24,7 +24,10 @@ const Explore = () => {
     <div className="w-full">
       <ExploreHeader />
       <Container>
-        <ExploreGrid items={items} isLoading={isPending || isFetchingNextPage} />
+        <ExploreGrid
+          items={items}
+          isLoading={isPending || isFetchingNextPage}
+        />
         {isError && !data && <ExploreError onRetry={() => void refetch()} />}
         {data && items.length === 0 && <ExploreEmpty />}
         {(hasNextPage || isFetchNextPageError) && (

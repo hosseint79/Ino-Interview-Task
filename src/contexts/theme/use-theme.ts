@@ -1,7 +1,10 @@
 import { createContext, useContext } from 'react'
 import type { Theme } from './theme'
 
-export const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | null>(null)
+export const ThemeContext = createContext<{
+  theme: Theme
+  toggleTheme: () => void
+} | null>(null)
 
 export function useTheme() {
   const context = useContext(ThemeContext)

@@ -1,5 +1,3 @@
-
-
 interface ProfileMarksGridProperties {
   marks: ExploreItem[]
 }

@@ -1,8 +1,8 @@
 # INO Explore
 
 This project is a React + TypeScript implementation of the INO Explore
-assessment. The Explore page currently includes a replaceable Mock API layer
-for feed retrieval, debounced search, category filtering, URL synchronization,
+assessment. The Explore page currently includes a replaceable Mock API layer for
+feed retrieval, debounced search, category filtering, URL synchronization,
 pagination, and explicit loading, empty, and error states.
 
 ## Run locally
@@ -23,12 +23,12 @@ invalid pagination errors, and independent response data. It does not expose an
 HTTP endpoint or simulate HTTP status codes. An HTTP adapter can implement the
 same interface, passing the signal to `fetch` and rejecting non-2xx responses.
 
-Search matches content captions, creator names/handles, product titles,
-brands, and categories. The input is debounced by 1000ms and the active query
-is stored in the URL as `query`. React Query keys feed data by query and passes
-its cancellation signal to the service, so responses for different searches
-are kept separate. The mock supports category filtering, but the UI does not
-currently expose a category filter.
+Search matches content captions, creator names/handles, product titles, brands,
+and categories. The input is debounced by 1000ms and the active query is stored
+in the URL as `query`. React Query keys feed data by query and passes its
+cancellation signal to the service, so responses for different searches are kept
+separate. The mock supports category filtering, but the UI does not currently
+expose a category filter.
 
 The deterministic seed contains 200 content items, 230 products, and 8 creators.
 The mock request includes a small latency so loading behavior can be reviewed
@@ -37,9 +37,9 @@ without introducing a backend server.
 ## Scope and next integration points
 
 This mock service is intentionally in-memory for the assessment. A production
-adapter can implement the same `getExploreFeed` contract with `fetch` or a
-query library. Mutation endpoints for optimistic like/save updates and the
-periodic price-event subscription are the next data-layer extensions.
+adapter can implement the same `getExploreFeed` contract with `fetch` or a query
+library. Mutation endpoints for optimistic like/save updates and the periodic
+price-event subscription are the next data-layer extensions.
 
 ## AI assistance
 

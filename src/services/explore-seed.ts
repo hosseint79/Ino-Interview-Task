@@ -36,8 +36,8 @@ export const products: Product[] = Array.from({ length: 230 }, (_, index) => {
     index % 9 === 0
       ? 'out-of-stock'
       : index % 4 === 0
-      ? 'low-stock'
-      : 'in-stock'
+        ? 'low-stock'
+        : 'in-stock'
 
   return {
     id: `product-${String(index + 1).padStart(2, '0')}`,
@@ -85,11 +85,37 @@ const captionAdditions = [
   'A little inspiration for the week ahead.',
 ]
 
+export const contentImages = [
+  '/content-images/fashion-01.jpg',
+  '/content-images/men-03.jpg',
+  '/content-images/kids-02.jpg',
+  '/content-images/fashion-10.jpg',
+  '/content-images/kids-05.jpg',
+  '/content-images/men-01.jpg',
+  '/content-images/fashion-04.jpg',
+  '/content-images/men-06.jpg',
+  '/content-images/kids-01.jpg',
+  '/content-images/fashion-06.jpg',
+  '/content-images/men-04.jpg',
+  '/content-images/kids-04.jpg',
+  '/content-images/fashion-03.jpg',
+  '/content-images/men-02.jpg',
+  '/content-images/kids-06.jpg',
+  '/content-images/fashion-11.jpg',
+  '/content-images/men-05.jpg',
+  '/content-images/kids-03.jpg',
+  '/content-images/fashion-05.jpg',
+  '/content-images/fashion-18.jpg',
+  '/content-images/fashion-07.jpg',
+  '/content-images/fashion-20.jpg',
+] as const
+
 export const content: Content[] = Array.from({ length: 100 }, (_, index) => ({
   id: `content-${String(index + 1).padStart(2, '0')}`,
   creatorId: creators[index % creators.length].id,
   caption: `${captions[index % captions.length]} ${captionAdditions[Math.floor(index / captions.length)]}`,
   mediaType: index % 5 === 0 ? 'video' : 'image',
+  mediaUrl: contentImages[index % contentImages.length],
   mediaColor: products[index % products.length].color,
   publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
   likeCount: 620 + index * 137,

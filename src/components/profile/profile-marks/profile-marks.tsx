@@ -8,12 +8,7 @@ import {
 } from './profile-marks.feedbacks'
 
 const ProfileMarks = () => {
-  const {
-    data: marks,
-    isFetching,
-    isError,
-    refetch,
-  } = useProfileMarks()
+  const { data: marks, isFetching, isError, refetch } = useProfileMarks()
 
   return (
     <section aria-label="Marks">

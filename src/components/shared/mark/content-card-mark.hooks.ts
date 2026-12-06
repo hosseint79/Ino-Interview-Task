@@ -29,7 +29,7 @@ export const useContentCardMark = (properties: MarkProperties) => {
     const savedKey = ['explore', 'saved'] as const
     const saved = queryClient.getQueryData<ExploreItem[]>(savedKey)
     const removedIndex = !next
-      ? saved?.findIndex(item => item.id === contentId) ?? -1
+      ? (saved?.findIndex(item => item.id === contentId) ?? -1)
       : -1
     const removedItem = removedIndex >= 0 ? saved?.[removedIndex] : undefined
 

@@ -3,7 +3,8 @@ import { mockExploreApi } from '../../mock-explore-api'
 
 const profileMarksQuery = () => mockExploreApi.getSavedContent()
 
-export const useProfileMarks = () => useQuery({
-  queryKey: ['explore', 'saved'],
-  queryFn: profileMarksQuery,
-})
+export const useProfileMarks = () =>
+  useQuery({
+    queryKey: ['explore', 'saved'],
+    queryFn: profileMarksQuery,
+  })

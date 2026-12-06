@@ -11,9 +11,9 @@ product. The meaningful end-to-end flow is:
 4. Like and save content with optimistic updates and rollback on failure.
 5. Receive simulated live price changes without rerendering unrelated UI.
 
-The assessment values architecture, React/TypeScript quality, UX/design
-system, state/data flow, rendering performance, tests, and documentation more
-than the number of bonus features.
+The assessment values architecture, React/TypeScript quality, UX/design system,
+state/data flow, rendering performance, tests, and documentation more than the
+number of bonus features.
 
 ## Non-negotiable requirements
 
@@ -21,8 +21,8 @@ than the number of bonus features.
   clearly necessary and documented in `README.md`.
 - Provide at least 20 content items, 30 products, and 8 distinct creators in
   deterministic seed data.
-- A content item has creator, caption, media, publish time, counters,
-  like/save state, and one or more related products.
+- A content item has creator, caption, media, publish time, counters, like/save
+  state, and one or more related products.
 - Product cards must be reusable and clearly distinct from creator/content UI.
   They show id, title, brand, image, price, currency, category, and stock
   status.
@@ -59,8 +59,8 @@ src/
 
 Keep domain types, mock API functions, UI components, and page composition
 separate. Components must not import seed data directly; depend on a small
-service interface so the mock can later be replaced with HTTP without
-rewriting UI.
+service interface so the mock can later be replaced with HTTP without rewriting
+UI.
 
 State ownership:
 
@@ -70,15 +70,15 @@ State ownership:
 - **URL/UI state:** search query and category filter belong in URL parameters.
 - **Local component state:** transient input, menus, and visual details only.
 
-Prefer plain React state/context when it remains clear. Add a library only if
-it removes real complexity; explain the trade-off in the README. Do not add a
+Prefer plain React state/context when it remains clear. Add a library only if it
+removes real complexity; explain the trade-off in the README. Do not add a
 global store merely to avoid props.
 
 ## Rendering and data-flow rules
 
 - Make mock API latency/failure deterministic or controllable for tests.
-- For request races, use cancellation, request IDs, or an equivalent guard;
-  an older response must never replace a newer query's result.
+- For request races, use cancellation, request IDs, or an equivalent guard; an
+  older response must never replace a newer query's result.
 - Do not mutate arrays or entity objects in place.
 - Price events should replace only the changed product entity. Avoid rebuilding
   the entire feed or recreating unchanged product references.
@@ -121,9 +121,9 @@ npm run build
 # Add and document the test command once the test runner is introduced.
 ```
 
-Also inspect the changed flow in the browser at mobile and desktop widths.
-Do not silently fix, discard, or overwrite pre-existing user changes. The
-current worktree may contain in-progress changes.
+Also inspect the changed flow in the browser at mobile and desktop widths. Do
+not silently fix, discard, or overwrite pre-existing user changes. The current
+worktree may contain in-progress changes.
 
 ## README handoff checklist
 
@@ -144,6 +144,6 @@ Keep `README.md` practical and assessment-oriented. It must include:
 
 The app demonstrates the full Explore flow reliably with realistic seeded data,
 clear responsive states, and no console errors. Search/filter, pagination,
-optimistic actions, and live price updates are all observable and testable.
-The README explains the important decisions well enough to discuss them in an
+optimistic actions, and live price updates are all observable and testable. The
+README explains the important decisions well enough to discuss them in an
 interview.

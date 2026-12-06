@@ -7,14 +7,18 @@ export const useExploreSearchHook = () => {
   const [input, setInput] = useState(searchParams.get('query') ?? '')
 
   const updateQuery = useMemo(
-    () => debounce((value: string) => {
-      setSearchParams(current => {
-        const next = new URLSearchParams(current)
-        if (value) next.set('query', value)
-        else next.delete('query')
-        return next
-      }, { replace: true })
-    }, 1000),
+    () =>
+      debounce((value: string) => {
+        setSearchParams(
+          current => {
+            const next = new URLSearchParams(current)
+            if (value) next.set('query', value)
+            else next.delete('query')
+            return next
+          },
+          { replace: true },
+        )
+      }, 1000),
     [setSearchParams],
   )
 
@@ -29,11 +33,14 @@ export const useExploreSearchHook = () => {
   const handleClear = () => {
     updateQuery.clear()
     setInput('')
-    setSearchParams(current => {
-      const next = new URLSearchParams(current)
-      next.delete('query')
-      return next
-    }, { replace: true })
+    setSearchParams(
+      current => {
+        const next = new URLSearchParams(current)
+        next.delete('query')
+        return next
+      },
+      { replace: true },
+    )
   }
 
   return { input, handleChange, handleClear }
