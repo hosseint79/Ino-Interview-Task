@@ -1,0 +1,58 @@
+import { HeartIcon } from '@phosphor-icons/react'
+import { useMutation, useQueryClient, type InfiniteData } from '@tanstack/react-query'
+import { startTransition, useOptimistic } from 'react'
+import type { ExplorePage } from '../../../../services/explore-types'
+import { mockExploreApi } from '../../../../services/mock-explore-api'
+
+type LikeProps = { contentId: string; isLiked: boolean; likeCount: number }
+
+const Like = ({ contentId, isLiked, likeCount }: LikeProps) => {
+  const queryClient = useQueryClient()
+  const [optimistic, setOptimistic] = useOptimistic(
+    { isLiked, likeCount },
+    (current, next: boolean) => ({
+      isLiked: next,
+      likeCount: Math.max(0, current.likeCount + (next === current.isLiked ? 0 : next ? 1 : -1)),
+    }),
+  )
+  const mutation = useMutation({
+    mutationFn: (next: boolean) => mockExploreApi.toggleLike(contentId, next),
+    onSuccess: result => {
+      queryClient.setQueriesData<InfiniteData<ExplorePage>>({ queryKey: ['explore', 'feed'] }, data => {
+        if (!data) return data
+        return {
+          ...data,
+          pages: data.pages.map(page => {
+            if (!page.items.some(item => item.id === contentId)) return page
+            return { ...page, items: page.items.map(item => item.id === contentId ? { ...item, ...result } : item) }
+          }),
+        }
+      })
+    },
+  })
+
+  const toggle = () => {
+    if (mutation.isPending) return
+    const next = !optimistic.isLiked
+    startTransition(async () => {
+      setOptimistic(next)
+      try {
+        await mutation.mutateAsync(next)
+      } catch {
+        // useOptimistic returns to the server value when the action fails.
+      }
+    })
+  }
+
+  return (
+    <div>
+      <button type="button" aria-label={optimistic.isLiked ? 'Unlike' : 'Like'} aria-pressed={optimistic.isLiked} disabled={mutation.isPending} onClick={toggle} className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-white enabled:hover:text-primary-200 disabled:opacity-70">
+        <HeartIcon size={21} weight={optimistic.isLiked ? 'fill' : 'regular'} aria-hidden="true" />
+        <span className="body-xs-m">{optimistic.likeCount}</span>
+      </button>
+      {mutation.isError && <span role="alert" className="body-xs-r text-white">Could not update like. Try again.</span>}
+    </div>
+  )
+}
+
+export { Like }

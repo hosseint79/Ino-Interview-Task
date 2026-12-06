@@ -1,17 +1,9 @@
 import { ExploreHeader } from './explore-header/explore-header'
 import { Skeleton } from '../shared/skeleton/skeleton'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useExploreFeed } from './use-explore-feed'
 import { useSearchParams } from 'react-router-dom'
-import { mockExploreApi } from '../../services/mock-explore-api'
 import { ContentCard } from '../shared/content-card/content-card'
-
-type InteractionOverride = {
-  likeCount?: number
-  isLiked?: boolean
-  saveCount?: number
-  isSaved?: boolean
-}
 
 const Explore = () => {
   const [searchParams] = useSearchParams()
@@ -62,6 +54,7 @@ const Explore = () => {
           return (
             <ContentCard
               key={item.id}
+              contentId={item.id}
               creatorName={item.creator.name}
               publishedAt={item.publishedAt}
               caption={item.caption}

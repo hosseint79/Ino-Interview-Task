@@ -1,7 +1,9 @@
-import { BookmarkSimpleIcon, HeartIcon, ImageIcon } from '@phosphor-icons/react'
+import { BookmarkSimpleIcon, ImageIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, type ReactNode } from 'react'
+import { Like } from './like/like'
 
 type ContentCardProps = {
+  contentId: string
   imageUrl?: string
   imageAlt?: string
   creatorName: string
@@ -14,15 +16,14 @@ type ContentCardProps = {
   saveCount?: number
   isLiked?: boolean
   isSaved?: boolean
-  onLike?: () => void
   onSave?: () => void
   products?: ReactNode
 }
 
 const ContentCard = ({
-  imageUrl, imageAlt = '', price, currency, caption,
+  contentId, imageUrl, imageAlt = '', price, currency, caption,
   likeCount = 0, saveCount = 0, isLiked = false, isSaved = false,
-  onLike, onSave, products,
+  onSave, products,
 }: ContentCardProps) => {
   const priceRef = useRef<HTMLDivElement>(null)
   const previousPrice = useRef(price)
@@ -61,10 +62,7 @@ const ContentCard = ({
         </button>
         <div className="absolute inset-x-0 bottom-0 p-3">
           <div className="flex items-center gap-1">
-            <button type="button" aria-label={isLiked ? 'Unlike' : 'Like'} aria-pressed={isLiked} onClick={onLike} disabled={!onLike} className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-white enabled:hover:text-primary-200 disabled:opacity-70">
-              <HeartIcon size={21} weight={isLiked ? 'fill' : 'regular'} aria-hidden="true" />
-              <span className="body-xs-m">{likeCount}</span>
-            </button>
+            <Like contentId={contentId} isLiked={isLiked} likeCount={likeCount} />
           </div>
           <div className="h-10">
             <p className="body-sm-r line-clamp-2 whitespace-pre-wrap leading-5 text-white">{caption}</p>
