@@ -1,7 +1,12 @@
 import type { Content, Creator, Product } from './explore-types'
 
 export const creators: Creator[] = [
-  { id: 'creator-01', name: 'Sahar Kh.', handle: '@saharstudio', initials: 'SK' },
+  {
+    id: 'creator-01',
+    name: 'Sahar Kh.',
+    handle: '@saharstudio',
+    initials: 'SK',
+  },
   { id: 'creator-02', name: 'Mina Ro.', handle: '@minaro', initials: 'MR' },
   { id: 'creator-03', name: 'Nika F.', handle: '@nikaf', initials: 'NF' },
   { id: 'creator-04', name: 'Darya V.', handle: '@daryav', initials: 'DV' },
@@ -24,14 +29,22 @@ const productTemplates = [
   ['Orbit headphones', 'Ava Audio', 'Tech', 220, '#c6c2d8'],
 ] as const
 
-export const products: Product[] = Array.from({ length: 30 }, (_, index) => {
+export const products: Product[] = Array.from({ length: 230 }, (_, index) => {
   const template = productTemplates[index % productTemplates.length]
   const [title, brand, category, price, color] = template
-  const stockStatus: Product['stockStatus'] = index % 9 === 0 ? 'out-of-stock' : index % 4 === 0 ? 'low-stock' : 'in-stock'
+  const stockStatus: Product['stockStatus'] =
+    index % 9 === 0
+      ? 'out-of-stock'
+      : index % 4 === 0
+      ? 'low-stock'
+      : 'in-stock'
 
   return {
     id: `product-${String(index + 1).padStart(2, '0')}`,
-    title: index < productTemplates.length ? title : `${title} ${Math.floor(index / productTemplates.length) + 1}`,
+    title:
+      index < productTemplates.length
+        ? title
+        : `${title} ${Math.floor(index / productTemplates.length) + 1}`,
     brand,
     category,
     price: price + (index % 3) * 7,
@@ -64,15 +77,18 @@ const captions = [
   'This is your sign to wear the bright thing.',
 ]
 
-export const content: Content[] = captions.map((caption, index) => ({
+export const content: Content[] = Array.from({ length: 200 }, (_, index) => ({
   id: `content-${String(index + 1).padStart(2, '0')}`,
   creatorId: creators[index % creators.length].id,
-  caption,
+  caption: captions[index % captions.length],
   mediaType: index % 5 === 0 ? 'video' : 'image',
   mediaColor: products[index % products.length].color,
   publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
   likeCount: 620 + index * 137,
   isLiked: index % 6 === 0,
   isSaved: index % 7 === 0,
-  productIds: [products[index % products.length].id, products[(index + 10) % products.length].id],
+  productIds: [
+    products[index % products.length].id,
+    products[(index + 10) % products.length].id,
+  ],
 }))
