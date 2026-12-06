@@ -26,6 +26,7 @@ const Like = ({ contentId, isLiked, likeCount }: LikeProps) => {
     scope: { id: `like:${contentId}` },
     mutationFn: (next: boolean) => mockExploreApi.toggleLike(contentId, next),
     onSuccess: result => {
+      queryClient.setQueryData<ExploreItem>(['content', contentId], data => data ? { ...data, ...result } : data)
       queryClient.setQueryData<ExploreItem[]>(['explore', 'saved'], data =>
         data?.map(item => item.id === contentId ? { ...item, ...result } : item),
       )

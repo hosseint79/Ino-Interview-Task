@@ -5,7 +5,7 @@ import {
   type InfiniteData,
 } from '@tanstack/react-query'
 import { startTransition, useOptimistic } from 'react'
-import type { ExplorePage } from '../../../../services/explore-types'
+import type { ExploreItem, ExplorePage } from '../../../../services/explore-types'
 import { mockExploreApi } from '../../../../services/mock-explore-api'
 
 type MarkProps = { contentId: string; isSaved: boolean; saveCount: number }
@@ -26,6 +26,7 @@ const Mark = ({ contentId, isSaved, saveCount }: MarkProps) => {
     scope: { id: `save:${contentId}` },
     mutationFn: (next: boolean) => mockExploreApi.toggleSave(contentId, next),
     onSuccess: result => {
+      queryClient.setQueryData<ExploreItem>(['content', contentId], data => data ? { ...data, ...result } : data)
       void queryClient.invalidateQueries({ queryKey: ['explore', 'saved'] })
       queryClient.setQueriesData<InfiniteData<ExplorePage>>(
         { queryKey: ['explore', 'feed'] },
