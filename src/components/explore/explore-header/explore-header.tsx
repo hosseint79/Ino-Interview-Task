@@ -1,5 +1,6 @@
 import { ExploreSearch } from '../explore-search/explore-search'
 import { ThemeToggle } from '../../shared/theme-toggle/theme-toggle'
+import { ExploreCategory } from '../explore-category/explore-category'
 
 const ExploreHeader = () => {
   return (
@@ -15,8 +16,11 @@ const ExploreHeader = () => {
         </div>
         <ThemeToggle />
       </header>
-      <div className="sticky shadow-bottom-soft top-0 z-10 bg-background-primary/95 py-3 backdrop-blur-sm">
-        <ExploreSearch />
+      <div className="sticky shadow-bottom-soft top-0 z-10 bg-background-primary/95 py-2 backdrop-blur-sm">
+        <div className="flex flex-col gap-1">
+          <ExploreSearch />
+          <ExploreCategory />
+        </div>
       </div>
     </>
   )

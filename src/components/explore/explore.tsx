@@ -8,6 +8,7 @@ import { ContentCard } from '../shared/content-card/content-card'
 const Explore = () => {
   const [searchParams] = useSearchParams()
   const query = searchParams.get('query') ?? ''
+  const category = searchParams.get('category') ?? ''
   const {
     data,
     isPending,
@@ -18,7 +19,7 @@ const Explore = () => {
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = useExploreFeed(query)
+  } = useExploreFeed(query, category)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -81,7 +82,7 @@ const Explore = () => {
           </button>
         </div>
       )}
-      {data && items.length === 0 && <p>No content found.</p>}
+      {data && items.length === 0 && <p>No content found. Try another category or search.</p>}
       {isFetchNextPageError && <p role="alert">Could not load more content.</p>}
       {hasNextPage && (
         <button
