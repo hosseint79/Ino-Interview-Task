@@ -1,5 +1,4 @@
 import { CaretDownIcon, CaretUpIcon, XIcon } from '@phosphor-icons/react'
-import { useQuery } from '@tanstack/react-query'
 import {
   useCallback,
   useEffect,
@@ -11,7 +10,7 @@ import {
 import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import { useExploreFeed } from '../../../services/apis/explore/explore.api'
-import { mockExploreApi } from '../../../services/mock-explore-api'
+import { useContent } from '../../../services/apis/content/content.api'
 import { ContentReel } from './content-reel/content-reel'
 import { useReelNavigation } from './use-reel-navigation'
 import './content-modal.css'
@@ -32,11 +31,10 @@ const ContentModal = ({ initialContentId, onClose }: { initialContentId: string;
     () => data?.pages.flatMap(page => page.items) ?? [],
     [data],
   )
-  const { data: selectedItem, isPending: isContentPending, isError: isContentError, refetch: refetchContent } = useQuery({
-    queryKey: ['content', contentId],
-    queryFn: ({ signal }) => mockExploreApi.getContent(contentId!, signal),
-    enabled: Boolean(contentId) && (!isExplore || !feedItems.some(item => item.id === contentId)),
-  })
+  const { data: selectedItem, isPending: isContentPending, isError: isContentError, refetch: refetchContent } = useContent(
+    contentId,
+    Boolean(contentId) && (!isExplore || !feedItems.some(item => item.id === contentId)),
+  )
   const items = useMemo(() => {
     if (!isExplore) return selectedItem ? [selectedItem] : []
     if (feedItems.some(item => item.id === contentId)) return feedItems

@@ -18,14 +18,16 @@ const Mark = (properties: MarkProperties) => {
         aria-label={optimistic.isSaved ? 'Remove from saved' : 'Save'}
         aria-pressed={optimistic.isSaved}
         onClick={toggle}
-        className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-white enabled:hover:text-primary-200"
+        className="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
       >
-        <BookmarkSimpleIcon
-          size={20}
-          weight={optimistic.isSaved ? 'fill' : 'regular'}
-          aria-hidden="true"
-        />
-        <span className="body-xs-m">{optimistic.saveCount}</span>
+        <span className="grid h-8 w-8 place-items-center rounded-full border border-white/30 bg-slate-900/75 shadow-sm backdrop-blur-sm">
+          <BookmarkSimpleIcon
+            size={17}
+            weight={optimistic.isSaved ? 'fill' : 'regular'}
+            className="text-sky-300"
+            aria-hidden="true"
+          />
+        </span>
       </button>
       {isError && (
         <span
