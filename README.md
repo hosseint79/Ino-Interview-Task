@@ -16,19 +16,21 @@ npm run build
 
 ## Search and Mock API design
 
-The UI does not import seed data directly. It calls
-`src/services/mock-explore-api.ts`, whose `getExploreFeed` contract accepts
-`page`, `pageSize`, `query`, `category`, and an optional `AbortSignal`. This is
-the boundary to replace with a real HTTP client later; the Explore components
-do not need to change when that happens.
+The UI does not import seed data directly. The `ExploreApi` interface defines
+`getExploreFeed`, which accepts pagination and search parameters and an optional
+`AbortSignal`. The in-memory implementation simulates latency, cancellation,
+invalid pagination errors, and independent response data. It does not expose an
+HTTP endpoint or simulate HTTP status codes. An HTTP adapter can implement the
+same interface, passing the signal to `fetch` and rejecting non-2xx responses.
 
 Search matches content captions, creator names/handles, product titles,
-brands, and categories. The input is debounced by 300ms and the active query
-is stored in the URL as `q`; category is stored as `category`. Requests are
-cancelled and guarded by a request id so an older response cannot replace a
-newer search. Load-more results are deduplicated by content id.
+brands, and categories. The input is debounced by 1000ms and the active query
+is stored in the URL as `query`. React Query keys feed data by query and passes
+its cancellation signal to the service, so responses for different searches
+are kept separate. The mock supports category filtering, but the UI does not
+currently expose a category filter.
 
-The deterministic seed contains 20 content items, 30 products, and 8 creators.
+The deterministic seed contains 200 content items, 230 products, and 8 creators.
 The mock request includes a small latency so loading behavior can be reviewed
 without introducing a backend server.
 

@@ -49,3 +49,7 @@ export type ExplorePage = {
   hasNextPage: boolean
   total: number
 }
+
+export type ExploreApi = {
+  getExploreFeed: (options: ExploreQuery) => Promise<ExplorePage>
+}

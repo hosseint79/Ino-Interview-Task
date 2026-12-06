@@ -1,5 +1,5 @@
 import { content, creators, products } from './explore-seed'
-import type { ExploreItem, ExplorePage, ExploreQuery } from './explore-types'
+import type { ExploreApi, ExploreItem, ExplorePage, ExploreQuery } from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350
@@ -9,7 +9,10 @@ const normalize = (value: string | undefined) =>
 
 const wait = (milliseconds: number, signal?: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
-    const timer = window.setTimeout(resolve, milliseconds)
+    const timer = window.setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort)
+      resolve()
+    }, milliseconds)
 
     const onAbort = () => {
       window.clearTimeout(timer)
@@ -47,6 +50,10 @@ const getExploreFeed = async ({
 }: ExploreQuery): Promise<ExplorePage> => {
   await wait(REQUEST_DELAY, signal)
 
+  if (!Number.isInteger(page) || page < 1 || !Number.isInteger(pageSize) || pageSize < 1) {
+    throw new Error('Page and page size must be positive integers.')
+  }
+
   const normalizedQuery = normalize(query)
   const normalizedCategory = normalize(category)
   const filtered = content.map(createExploreItem).filter(item => {
@@ -73,11 +80,11 @@ const getExploreFeed = async ({
     return matchesQuery && matchesCategory
   })
 
-  const start = Math.max(0, page - 1) * pageSize
+  const start = (page - 1) * pageSize
   const items = filtered.slice(start, start + pageSize)
 
   return {
-    items,
+    items: structuredClone(items),
     page,
     pageSize,
     hasNextPage: start + pageSize < filtered.length,
@@ -85,6 +92,6 @@ const getExploreFeed = async ({
   }
 }
 
-export const mockExploreApi = {
+export const mockExploreApi: ExploreApi = {
   getExploreFeed,
 }

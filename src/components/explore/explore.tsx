@@ -2,8 +2,11 @@ import { ExploreSearch } from './explore-search/explore-search'
 import { Skeleton } from '../shared/skeleton/skeleton'
 import { useEffect, useRef } from 'react'
 import { useExploreFeed } from './use-explore-feed'
+import { useSearchParams } from 'react-router-dom'
 
 const Explore = () => {
+  const [searchParams] = useSearchParams()
+  const query = searchParams.get('query') ?? ''
   const {
     data,
     isPending,
@@ -14,7 +17,7 @@ const Explore = () => {
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = useExploreFeed()
+  } = useExploreFeed(query)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
