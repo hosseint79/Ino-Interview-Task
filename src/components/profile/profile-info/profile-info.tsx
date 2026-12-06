@@ -18,7 +18,9 @@ const ProfileInfo = () => {
           <p className="body-xs-r mt-0.5 text-text-secondary">
             @hossein-talebi
           </p>
-          <p className="body-sm-r mt-2 max-w-xl text-text-primary">bio</p>
+          <p className="body-xs-r mt-2 max-w-xl text-text-primary">
+            Exploring ideas and everyday finds.
+          </p>
         </div>
       </div>
     </section>

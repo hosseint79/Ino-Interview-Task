@@ -1,13 +1,16 @@
-import { ProfileHeader } from './profile-header/profile-header'
+import { Container } from '../shared/container/container'
+import { PageHeader } from '../shared/page-header/page-header'
 import { ProfileInfo } from './profile-info/profile-info'
 import { ProfileMarks } from './profile-marks/profile-marks'
 
 const Profile = () => {
   return (
     <section className="w-full pb-8">
-      <ProfileHeader />
-      <ProfileInfo />
-      <ProfileMarks />
+      <Container>
+        <PageHeader title="Profile" />
+        <ProfileInfo />
+        <ProfileMarks />
+      </Container>
     </section>
   )
 }

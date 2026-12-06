@@ -1,5 +1,10 @@
 import { Skeleton } from '../../shared/skeleton/skeleton'
-import { BookmarkSimpleIcon, ArrowRightIcon, WarningCircleIcon } from '@phosphor-icons/react'
+import {
+  BookmarkSimpleIcon,
+  ArrowRightIcon,
+  SparkleIcon,
+  WarningCircleIcon,
+} from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
 
 const ProfileMarksLoading = () => {
@@ -24,14 +29,21 @@ const ProfileMarksLoading = () => {
 
 const ProfileMarksEmpty = () => {
   return (
-    <div className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-border-secondary bg-background-secondary px-5 py-10 text-center sm:py-12">
+    <div className="relative mt-4 flex flex-col items-center overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary px-5 py-10 text-center sm:py-12">
       <div
         aria-hidden="true"
-        className="grid h-14 w-14 place-items-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-500"
+        className="relative mb-1 grid h-20 w-20 place-items-center"
       >
-        <BookmarkSimpleIcon size={28} weight="duotone" />
+        <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-border-secondary bg-background-primary text-primary-500 shadow-soft">
+          <BookmarkSimpleIcon size={27} weight="duotone" />
+        </span>
+        <SparkleIcon
+          size={20}
+          weight="fill"
+          className="absolute right-0 top-0 text-warning-500"
+        />
       </div>
-      <h3 className="body-md-s mt-4 text-text-primary">
+      <h3 className="body-md-s mt-3 text-text-primary">
         Your collection starts here
       </h3>
       <p className="body-sm-r mt-2 max-w-xs text-text-secondary">
@@ -39,9 +51,14 @@ const ProfileMarksEmpty = () => {
       </p>
       <Link
         to="/explore"
-        className="body-sm-m mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-100 px-5 text-primary-700 hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+        className="body-sm-m group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-border-secondary bg-background-primary px-5 text-text-primary shadow-soft transition-colors hover:border-primary-400 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 motion-reduce:transition-none"
       >
-        Explore content <ArrowRightIcon size={16} aria-hidden="true" />
+        Explore content{' '}
+        <ArrowRightIcon
+          size={16}
+          aria-hidden="true"
+          className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+        />
       </Link>
     </div>
   )
@@ -49,13 +66,27 @@ const ProfileMarksEmpty = () => {
 
 const ProfileMarksError = ({ onRetry }: { onRetry: () => void }) => {
   return (
-    <div role="alert" className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-border-secondary bg-background-secondary px-5 py-10 text-center sm:py-12">
-      <div aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-2xl bg-danger-50 text-danger-500">
+    <div
+      role="alert"
+      className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-border-secondary bg-background-secondary px-5 py-10 text-center sm:py-12"
+    >
+      <div
+        aria-hidden="true"
+        className="grid h-14 w-14 place-items-center rounded-2xl bg-danger-50 text-danger-500"
+      >
         <WarningCircleIcon size={28} weight="duotone" />
       </div>
-      <h3 className="body-md-s mt-4 text-text-primary">Couldn't load your marks</h3>
-      <p className="body-sm-r mt-2 max-w-xs text-text-secondary">Something went wrong. Please try again.</p>
-      <button type="button" onClick={onRetry} className="body-sm-m mt-5 inline-flex min-h-11 items-center rounded-full bg-primary-100 px-5 text-primary-700 hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">
+      <h3 className="body-md-s mt-4 text-text-primary">
+        Couldn't load your marks
+      </h3>
+      <p className="body-sm-r mt-2 max-w-xs text-text-secondary">
+        Something went wrong. Please try again.
+      </p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="body-sm-m mt-5 inline-flex min-h-11 items-center rounded-full bg-primary-100 px-5 text-primary-700 hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+      >
         Try again
       </button>
     </div>

@@ -1,0 +1,27 @@
+import type { ExploreItem } from '../../../../services/explore-types'
+import { ContentCard } from '../../../shared/content-card/content-card'
+
+const ProfileMarksGrid = ({ marks }: { marks: ExploreItem[] }) => (
+  <div
+    className="mt-4 grid grid-cols-2 gap-3 pb-3 md:grid-cols-4"
+    aria-label="Saved marks"
+  >
+    {marks.map(mark => (
+      <ContentCard
+        key={mark.id}
+        contentId={mark.id}
+        creatorName={mark.creator.name}
+        publishedAt={mark.publishedAt}
+        caption={mark.caption}
+        price={mark.products[0]?.price}
+        currency={mark.products[0]?.currency}
+        likeCount={mark.likeCount}
+        saveCount={mark.saveCount}
+        isLiked={mark.isLiked}
+        isSaved={mark.isSaved}
+      />
+    ))}
+  </div>
+)
+
+export { ProfileMarksGrid }

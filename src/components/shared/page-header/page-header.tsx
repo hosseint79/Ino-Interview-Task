@@ -1,6 +1,9 @@
 import { ThemeToggle } from '../theme-toggle/theme-toggle'
+import type { PageHeaderProperties } from './page-header.types'
 
-const PageHeader = ({ title }: { title: string }) => {
+const PageHeader = (properties: PageHeaderProperties) => {
+  const { title } = properties
+
   return (
     <header className="flex min-h-12 items-center justify-between pt-3">
       <div className="flex items-center gap-0.5">
