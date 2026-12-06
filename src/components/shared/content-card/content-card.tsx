@@ -1,37 +1,30 @@
 import { ImageIcon } from '@phosphor-icons/react'
-import type { ReactNode } from 'react'
 import { useContentModal } from '../../content-detail/content-modal/use-content-modal'
 import { Like } from './like/like'
 import { Mark } from './mark/mark'
+import { ContentCardPrice } from './content-card-price/content-card-price'
+import type { ContentCardProperties } from './content-card.types'
 
-type ContentCardProps = {
-  contentId: string
-  productId?: string
-  imageUrl?: string
-  imageAlt?: string
-  creatorName: string
-  avatarUrl?: string
-  price?: number
-  currency?: string
-  publishedAt: string
-  caption: string
-  likeCount?: number
-  saveCount?: number
-  isLiked?: boolean
-  isSaved?: boolean
-  products?: ReactNode
-}
+const ContentCard = (properties: ContentCardProperties) => {
+  const {
+    contentId,
+    imageUrl,
+    imageAlt = '',
+    price,
+    currency,
+    caption,
+    likeCount = 0,
+    saveCount = 0,
+    isLiked = false,
+    isSaved = false,
+    products,
+  } = properties
 
-const ContentCard = ({
-  contentId, imageUrl, imageAlt = '', price, currency, caption,
-  likeCount = 0, saveCount = 0, isLiked = false, isSaved = false,
-  products,
-}: ContentCardProps) => {
   const openContent = useContentModal()
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary text-text-primary shadow-soft">
-      <div className="relative isolate aspect-square overflow-hidden bg-primary-900 text-white">
+    <div className="overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary text-text-primary shadow-soft">
+      <div className="relative isolate aspect-square overflow-hidden bg-violet-50 text-white">
         <button
           type="button"
           onClick={() => openContent(contentId)}
@@ -39,32 +32,49 @@ const ContentCard = ({
           className="absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
         />
         {imageUrl ? (
-          <img src={imageUrl} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img
+            src={imageUrl}
+            alt={imageAlt}
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
         ) : (
-          <div className="flex h-full items-center justify-center text-white/50" aria-label="Image unavailable" role="img">
+          <div
+            className="flex h-full items-center justify-center text-white/50"
+            aria-label="Image unavailable"
+            role="img"
+          >
             <ImageIcon size={40} weight="light" aria-hidden="true" />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/20" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/20"
+          aria-hidden="true"
+        />
         {price !== undefined && currency && (
-          <div className="body-xs-s absolute left-3 top-3 max-w-[calc(100%-5rem)] truncate rounded-full bg-black/60 px-3 py-1.5 text-white backdrop-blur-sm">
-            {new Intl.NumberFormat('en', { style: 'currency', currency }).format(price)}
-          </div>
+          <ContentCardPrice price={price} currency={currency} />
         )}
         <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3">
           <div className="pointer-events-auto flex w-fit items-center gap-1">
-            <Like contentId={contentId} isLiked={isLiked} likeCount={likeCount} />
+            <Like
+              contentId={contentId}
+              isLiked={isLiked}
+              likeCount={likeCount}
+            />
           </div>
           <div className="h-10">
-            <p className="body-sm-r line-clamp-2 whitespace-pre-wrap leading-5 text-white">{caption}</p>
+            <p className="body-sm-r line-clamp-2 whitespace-pre-wrap leading-5 text-white">
+              {caption}
+            </p>
           </div>
         </div>
       </div>
-      {products && <div className="border-t border-border-secondary p-4">{products}</div>}
-    </article>
+      {products && (
+        <div className="border-t border-border-secondary p-4">{products}</div>
+      )}
+    </div>
   )
 }
 
 export { ContentCard }
-export type { ContentCardProps }
