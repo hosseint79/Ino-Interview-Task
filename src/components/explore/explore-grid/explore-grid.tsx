@@ -6,7 +6,7 @@ const ExploreGrid = (properties: ExploreGridProperties) => {
   const { items, isLoading } = properties
 
   return (
-    <div className="grid-cols-2 grid gap-3 pt-4 pb-8 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 pt-3 pb-8 sm:gap-3 sm:pt-4 md:grid-cols-4">
       {items.map(item => {
         const product = item.products[0]
         return (

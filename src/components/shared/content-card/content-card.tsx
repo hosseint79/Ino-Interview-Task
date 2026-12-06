@@ -54,17 +54,18 @@ const ContentCard = (properties: ContentCardProperties) => {
         {price !== undefined && currency && (
           <ContentCardPrice price={price} currency={currency} />
         )}
-        <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3">
+        <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} compact />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-2 sm:p-3">
           <div className="pointer-events-auto flex w-fit items-center gap-1">
             <Like
               contentId={contentId}
               isLiked={isLiked}
               likeCount={likeCount}
+              compact
             />
           </div>
-          <div className="h-10">
-            <p className="body-sm-r line-clamp-2 whitespace-pre-wrap leading-5 text-white">
+          <div className="h-8 sm:h-10">
+            <p className="body-xs-r line-clamp-2 whitespace-pre-wrap leading-4 text-white sm:body-sm-r sm:leading-5">
               {caption}
             </p>
           </div>

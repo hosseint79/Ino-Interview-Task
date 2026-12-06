@@ -3,7 +3,7 @@ import { useContentCardLike } from './content-card-like.hooks'
 import type { LikeProperties } from './content-card-like.types'
 
 const Like = (properties: LikeProperties) => {
-  const { contentId, isLiked, likeCount } = properties
+  const { contentId, isLiked, likeCount, compact = false } = properties
   const { optimistic, toggle, isError } = useContentCardLike({
     contentId,
     isLiked,
@@ -22,10 +22,10 @@ const Like = (properties: LikeProperties) => {
         <HeartIcon
           size={21}
           weight={optimistic.isLiked ? 'fill' : 'regular'}
-          className="text-danger-500 group-hover:text-danger-600"
+          className={compact ? 'size-4 text-danger-500 group-hover:text-danger-600 sm:size-[21px]' : 'text-danger-500 group-hover:text-danger-600'}
           aria-hidden="true"
         />
-        <span className="body-xs-m">{optimistic.likeCount}</span>
+        <span className={compact ? 'text-[10px] font-medium sm:body-xs-m' : 'body-xs-m'}>{optimistic.likeCount}</span>
       </button>
       {isError && (
         <span role="alert" className="body-xs-r text-white">

@@ -2,9 +2,9 @@ const ProfileInfo = () => {
   return (
     <section
       aria-label="Profile information"
-      className="mt-4 rounded-2xl border border-border-secondary bg-background-secondary p-4 shadow-soft sm:p-5"
+      className="mt-3 rounded-2xl border border-border-secondary bg-background-secondary p-3 shadow-soft sm:mt-4 sm:p-5"
     >
-      <div className="flex items-start gap-4 sm:items-center">
+      <div className="flex items-start gap-3 sm:items-center sm:gap-4">
         <div
           className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary-200 text-lg font-semibold text-primary-800 ring-4 ring-background-primary sm:h-16 sm:w-16"
           aria-label="Hossein Talebi avatar"

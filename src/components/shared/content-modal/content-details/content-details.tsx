@@ -23,7 +23,7 @@ const ContentDetails = (properties: ContentDetailsProperties) => {
         isSaved={item.isSaved}
         saveCount={item.saveCount}
       />
-      <div className="absolute inset-x-0 bottom-0 max-h-[55%] overflow-y-auto p-4 pb-6">
+      <div className="absolute inset-x-0 bottom-0 max-h-[55%] overflow-y-auto p-3 pb-5 sm:p-4 sm:pb-6">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="body-sm-s">{item.creator.name}</p>

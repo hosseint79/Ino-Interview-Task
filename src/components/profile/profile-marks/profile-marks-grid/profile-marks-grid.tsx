@@ -6,7 +6,7 @@ const ProfileMarksGrid = (properties: ProfileMarksGridProperties) => {
 
   return (
     <div
-      className="mt-4 grid grid-cols-2 gap-3 pb-3 md:grid-cols-4"
+      className="mt-3 grid grid-cols-2 gap-2 pb-3 sm:mt-4 sm:gap-3 md:grid-cols-4"
       aria-label="Saved marks"
     >
       {marks.map(mark => (

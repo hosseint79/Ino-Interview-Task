@@ -26,7 +26,7 @@ const ContentCardPrice = (properties: ContentCardPriceProperties) => {
   return (
     <div
       ref={priceRef}
-      className="body-xs-s absolute left-3 top-3 max-w-[calc(100%-5rem)] truncate rounded-full bg-black/60 px-3 py-1.5 text-white backdrop-blur-sm"
+      className="absolute left-2 top-2 max-w-[calc(100%-4rem)] truncate rounded-full bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold leading-4 text-white backdrop-blur-sm sm:body-xs-s sm:left-3 sm:top-3 sm:max-w-[calc(100%-5rem)] sm:px-3 sm:py-1.5"
     >
       {new Intl.NumberFormat('en', {
         style: 'currency',
