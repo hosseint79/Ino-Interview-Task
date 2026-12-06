@@ -1,11 +1,11 @@
 export const debounce = <T,>(callback: (value: T) => void, delay: number) => {
   let timer: ReturnType<typeof setTimeout> | undefined
 
-  const cancel = () => clearTimeout(timer)
+  const clear = () => clearTimeout(timer)
   const run = (value: T) => {
-    cancel()
+    clear()
     timer = setTimeout(() => callback(value), delay)
   }
 
-  return { run, cancel }
+  return { run, clear }
 }

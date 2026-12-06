@@ -1,6 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-
-const categories = ['Style', 'Home', 'Beauty', 'Tech']
+import { EXPLORE_CATEGORIES } from './explore-category.constants'
 
 const ExploreCategory = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -12,16 +11,7 @@ const ExploreCategory = () => {
       aria-label="Filter by category"
       className="-mx-1 flex gap-2 overflow-x-auto px-1"
     >
-      {[
-        '',
-        ...categories,
-        ...(category &&
-        !categories.some(
-          value => value.toLowerCase() === category.toLowerCase(),
-        )
-          ? [category]
-          : []),
-      ].map(value => {
+      {['', ...EXPLORE_CATEGORIES].map(value => {
         const selected = value.toLowerCase() === category.toLowerCase()
         return (
           <button
