@@ -1,5 +1,14 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { ReactNode } from 'react'
 
-export type InputProps = ComponentPropsWithRef<'input'> & {
+interface InputProperties {
   onClear?: () => void
+  children?: ReactNode
+  className?: string
+  type?: string
+  value?: string | number
+  disabled?: boolean
+  placeholder?: string
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
+
+export type { InputProperties }

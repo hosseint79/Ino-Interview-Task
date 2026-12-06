@@ -1,5 +1,8 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { ReactNode } from 'react'
 
-type ContainerProperties = ComponentPropsWithRef<'div'>
+type ContainerProperties = {
+  children: ReactNode
+  className?: string
+}
 
 export type { ContainerProperties }

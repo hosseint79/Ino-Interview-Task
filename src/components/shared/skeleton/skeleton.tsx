@@ -1,9 +1,7 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { PageHeaderProperties } from './skeleton.types'
 
-const Skeleton = ({
-  className = '',
-  ...props
-}: ComponentPropsWithRef<'div'>) => {
+const Skeleton = (properties: PageHeaderProperties) => {
+  const { className = '', ...props } = properties
   return (
     <div
       {...props}

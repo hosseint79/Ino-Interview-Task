@@ -1,7 +1,7 @@
-import type { InputProps } from './input.types'
+import type { InputProperties } from './input.types'
 import { XIcon } from '@phosphor-icons/react'
 
-const Input = (properties: InputProps) => {
+const Input = (properties: InputProperties) => {
   const { type = 'text', className = '', onClear, ...props } = properties
 
   return (
