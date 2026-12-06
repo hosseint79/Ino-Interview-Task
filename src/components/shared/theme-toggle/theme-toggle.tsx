@@ -1,21 +1,9 @@
-import { useState } from 'react'
 import { MoonIcon, SunIcon } from '@phosphor-icons/react'
+import { useTheme } from '../../../contexts/theme/use-theme'
 
 const ThemeToggle = () => {
-  const [dark, setDark] = useState(
-    () => document.documentElement.dataset.theme === 'dark',
-  )
-
-  const toggleTheme = () => {
-    const next = !dark
-    document.documentElement.dataset.theme = next ? 'dark' : 'light'
-    try {
-      localStorage.setItem('theme', next ? 'dark' : 'light')
-    } catch {
-      // Theme switching remains available when storage is disabled.
-    }
-    setDark(next)
-  }
+  const { theme, toggleTheme } = useTheme()
+  const dark = theme === 'dark'
 
   return (
     <button

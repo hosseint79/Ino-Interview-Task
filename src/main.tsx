@@ -5,22 +5,22 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
 import App from './App.tsx'
 import { queryClient } from './app/query-client.ts'
+import { ThemeProvider } from './contexts/theme/theme-context.tsx'
+import { initializeTheme } from './contexts/theme/theme.ts'
+import { ContentModalProvider } from './components/content-detail/content-modal/content-modal-context'
 
-try {
-  const savedTheme = localStorage.getItem('theme')
-  const dark = savedTheme === 'dark' ||
-    (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-} catch {
-  document.documentElement.dataset.theme = 'light'
-}
+const initialTheme = initializeTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </QueryClientProvider>
+    <ThemeProvider initialTheme={initialTheme}>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <ContentModalProvider>
+            <App />
+          </ContentModalProvider>
+        </BrowserRouter>
+      </QueryClientProvider>
+    </ThemeProvider>
   </StrictMode>,
 )

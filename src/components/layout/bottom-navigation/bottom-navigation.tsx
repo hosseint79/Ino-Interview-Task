@@ -27,7 +27,9 @@ const BottomNavigation = () => {
                 to={to}
                 aria-current={activeIndex === index ? 'page' : undefined}
                 className={`body-xs-m relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full ${
-                  activeIndex === index ? 'text-primary-500' : 'text-text-secondary'
+                  activeIndex === index
+                    ? 'text-primary-500'
+                    : 'text-text-secondary'
                 }`}
               >
                 <Icon

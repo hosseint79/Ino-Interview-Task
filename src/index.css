@@ -10,8 +10,6 @@
   }
 
   body {
-    min-width: 320px;
-    min-height: 100svh;
     background: var(--color-background-primary);
     color: var(--color-text-primary);
     font-family: var(--font-poppins);

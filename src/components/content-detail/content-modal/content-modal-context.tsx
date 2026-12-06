@@ -8,7 +8,12 @@ const ContentModalProvider = ({ children }: { children: ReactNode }) => {
   return (
     <ContentModalContext.Provider value={setContentId}>
       {children}
-      {contentId && <ContentModal initialContentId={contentId} onClose={() => setContentId(null)} />}
+      {contentId && (
+        <ContentModal
+          initialContentId={contentId}
+          onClose={() => setContentId(null)}
+        />
+      )}
     </ContentModalContext.Provider>
   )
 }
