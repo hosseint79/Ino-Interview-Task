@@ -3,13 +3,12 @@ import type { Content, ExploreApi, ExploreItem, ExplorePage, ExploreQuery, Price
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350
-const PRICE_UPDATE_INTERVAL = 4000
 
 const interactionState = new Map<string, Pick<Content, 'likeCount' | 'isLiked' | 'saveCount' | 'isSaved'>>()
 const livePrices = new Map(products.map(product => [product.id, product.price]))
 const priceListeners = new Set<(event: PriceEvent) => void>()
-let priceTimer: number | undefined
 let priceIndex = 0
+let priceCursor = 0
 
 const normalize = (value: string | undefined) =>
   value?.trim().toLocaleLowerCase() ?? ''
@@ -54,32 +53,39 @@ const createExploreItem = (
     ),
 })
 
-const stopPriceUpdates = () => {
-  if (priceTimer !== undefined) {
-    window.clearInterval(priceTimer)
-    priceTimer = undefined
-  }
+const updatePrice = (productId: string) => {
+  const product = products.find(candidate => candidate.id === productId)
+  if (!product) return
+  priceIndex += 1
+  const previousPrice = livePrices.get(product.id) ?? product.price
+  const price = Math.max(1, previousPrice + (priceIndex % 3 === 0 ? -3 : 4))
+  livePrices.set(product.id, price)
+  const event = { productId: product.id, previousPrice, price }
+  priceListeners.forEach(listener => listener(event))
 }
 
-const startPriceUpdates = () => {
-  if (priceTimer !== undefined || priceListeners.size === 0) return
-  priceTimer = window.setInterval(() => {
-    const product = products[priceIndex % products.length]
-    priceIndex += 1
-    const previousPrice = livePrices.get(product.id) ?? product.price
-    const price = Math.max(1, previousPrice + (priceIndex % 3 === 0 ? -3 : 4))
-    livePrices.set(product.id, price)
-    const event = { productId: product.id, previousPrice, price }
-    priceListeners.forEach(listener => listener(event))
-  }, PRICE_UPDATE_INTERVAL)
+const updateThreePrices = (items: ExploreItem[]) => {
+  const productIds = [
+    ...new Set(items.flatMap(item => item.products.slice(0, 1).map(product => product.id))),
+  ]
+  if (productIds.length === 0) return
+
+  // Keep the first card visibly live on every response, then rotate two more
+  // products so the rest of the feed also receives price changes over time.
+  const [firstProductId, ...rotatingProductIds] = productIds
+  updatePrice(firstProductId)
+
+  const updateCount = Math.min(2, rotatingProductIds.length)
+  for (let offset = 0; offset < updateCount; offset += 1) {
+    updatePrice(rotatingProductIds[(priceCursor + offset) % rotatingProductIds.length])
+  }
+  priceCursor += updateCount
 }
 
 const subscribeToPriceEvents = (listener: (event: PriceEvent) => void) => {
   priceListeners.add(listener)
-  startPriceUpdates()
   return () => {
     priceListeners.delete(listener)
-    if (priceListeners.size === 0) stopPriceUpdates()
   }
 }
 
@@ -158,9 +164,16 @@ const getExploreFeed = async ({
 
   const start = (page - 1) * pageSize
   const items = filtered.slice(start, start + pageSize)
+  updateThreePrices(items)
 
   return {
-    items: structuredClone(items),
+    items: structuredClone(items).map(item => ({
+      ...item,
+      products: item.products.map(product => ({
+        ...product,
+        price: livePrices.get(product.id) ?? product.price,
+      })),
+    })),
     page,
     pageSize,
     hasNextPage: start + pageSize < filtered.length,

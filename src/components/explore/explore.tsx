@@ -28,11 +28,6 @@ const Explore = () => {
     refetch,
   } = useExploreFeed(query)
   const sentinelRef = useRef<HTMLDivElement>(null)
-  const [interactions, setInteractions] = useState<
-    Record<string, InteractionOverride>
-  >({})
-  const [pendingAction, setPendingAction] = useState<string | null>(null)
-  const [livePrices, setLivePrices] = useState<Record<string, number>>({})
 
   useEffect(() => {
     const sentinel = sentinelRef.current
@@ -54,17 +49,6 @@ const Explore = () => {
     return () => observer.disconnect()
   }, [fetchNextPage, hasNextPage, isFetching, isFetchNextPageError])
 
-  useEffect(
-    () =>
-      mockExploreApi.subscribeToPriceEvents(event => {
-        setLivePrices(previous => ({
-          ...previous,
-          [event.productId]: event.price,
-        }))
-      }),
-    [],
-  )
-
   const items = data?.pages.flatMap(page => page.items) ?? []
 
   console.log('Explore items:', items)
@@ -81,9 +65,7 @@ const Explore = () => {
               creatorName={item.creator.name}
               publishedAt={item.publishedAt}
               caption={item.caption}
-              price={
-                product ? livePrices[product.id] ?? product.price : undefined
-              }
+              price={product ? product.price : undefined}
               currency={product?.currency}
               likeCount={item.likeCount}
               saveCount={item.saveCount}
