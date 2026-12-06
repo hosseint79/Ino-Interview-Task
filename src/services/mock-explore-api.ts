@@ -1,8 +1,15 @@
 import { content, creators, products } from './explore-seed'
-import type { ExploreApi, ExploreItem, ExplorePage, ExploreQuery } from './explore-types'
+import type { Content, ExploreApi, ExploreItem, ExplorePage, ExploreQuery, PriceEvent } from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350
+const PRICE_UPDATE_INTERVAL = 4000
+
+const interactionState = new Map<string, Pick<Content, 'likeCount' | 'isLiked' | 'saveCount' | 'isSaved'>>()
+const livePrices = new Map(products.map(product => [product.id, product.price]))
+const priceListeners = new Set<(event: PriceEvent) => void>()
+let priceTimer: number | undefined
+let priceIndex = 0
 
 const normalize = (value: string | undefined) =>
   value?.trim().toLocaleLowerCase() ?? ''
@@ -31,15 +38,84 @@ const createExploreItem = (
   contentItem: (typeof content)[number],
 ): ExploreItem => ({
   ...contentItem,
+  ...(interactionState.get(contentItem.id) ?? {}),
   creator:
     creators.find(creator => creator.id === contentItem.creatorId) ??
     creators[0],
   products: contentItem.productIds
-    .map(productId => products.find(product => product.id === productId))
+    .map(productId => {
+      const product = products.find(candidate => candidate.id === productId)
+      return product
+        ? { ...product, price: livePrices.get(product.id) ?? product.price }
+        : undefined
+    })
     .filter((product): product is (typeof products)[number] =>
       Boolean(product),
     ),
 })
+
+const stopPriceUpdates = () => {
+  if (priceTimer !== undefined) {
+    window.clearInterval(priceTimer)
+    priceTimer = undefined
+  }
+}
+
+const startPriceUpdates = () => {
+  if (priceTimer !== undefined || priceListeners.size === 0) return
+  priceTimer = window.setInterval(() => {
+    const product = products[priceIndex % products.length]
+    priceIndex += 1
+    const previousPrice = livePrices.get(product.id) ?? product.price
+    const price = Math.max(1, previousPrice + (priceIndex % 3 === 0 ? -3 : 4))
+    livePrices.set(product.id, price)
+    const event = { productId: product.id, previousPrice, price }
+    priceListeners.forEach(listener => listener(event))
+  }, PRICE_UPDATE_INTERVAL)
+}
+
+const subscribeToPriceEvents = (listener: (event: PriceEvent) => void) => {
+  priceListeners.add(listener)
+  startPriceUpdates()
+  return () => {
+    priceListeners.delete(listener)
+    if (priceListeners.size === 0) stopPriceUpdates()
+  }
+}
+
+const updateInteraction = async <K extends 'like' | 'save'>(
+  contentId: string,
+  enabled: boolean,
+  type: K,
+) => {
+  await wait(350)
+  // Keep one deterministic failure available so the UI rollback path is easy
+  // to verify while working with the mock.
+  if ((type === 'like' && contentId === 'content-13') || (type === 'save' && contentId === 'content-17')) {
+    throw new Error('Mock interaction failed.')
+  }
+  const source = content.find(item => item.id === contentId)
+  if (!source) throw new Error('Content was not found.')
+  const previous = interactionState.get(contentId) ?? {
+    likeCount: source.likeCount,
+    isLiked: source.isLiked,
+    saveCount: source.saveCount,
+    isSaved: source.isSaved,
+  }
+  const next = type === 'like'
+    ? {
+        ...previous,
+        isLiked: enabled,
+        likeCount: Math.max(0, previous.likeCount + (enabled === previous.isLiked ? 0 : enabled ? 1 : -1)),
+      }
+    : {
+        ...previous,
+        isSaved: enabled,
+        saveCount: Math.max(0, previous.saveCount + (enabled === previous.isSaved ? 0 : enabled ? 1 : -1)),
+      }
+  interactionState.set(contentId, next)
+  return next
+}
 
 const getExploreFeed = async ({
   page,
@@ -94,4 +170,13 @@ const getExploreFeed = async ({
 
 export const mockExploreApi: ExploreApi = {
   getExploreFeed,
+  toggleLike: async (contentId, liked) => {
+    const result = await updateInteraction(contentId, liked, 'like')
+    return { likeCount: result.likeCount, isLiked: result.isLiked }
+  },
+  toggleSave: async (contentId, saved) => {
+    const result = await updateInteraction(contentId, saved, 'save')
+    return { saveCount: result.saveCount, isSaved: result.isSaved }
+  },
+  subscribeToPriceEvents,
 }

@@ -85,6 +85,7 @@ export const content: Content[] = Array.from({ length: 200 }, (_, index) => ({
   mediaColor: products[index % products.length].color,
   publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
   likeCount: 620 + index * 137,
+  saveCount: 80 + index * 29,
   isLiked: index % 6 === 0,
   isSaved: index % 7 === 0,
   productIds: [

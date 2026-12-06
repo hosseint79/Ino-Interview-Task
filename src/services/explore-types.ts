@@ -24,6 +24,7 @@ export type Content = {
   mediaColor: string
   publishedAt: string
   likeCount: number
+  saveCount: number
   isLiked: boolean
   isSaved: boolean
   productIds: string[]
@@ -52,4 +53,13 @@ export type ExplorePage = {
 
 export type ExploreApi = {
   getExploreFeed: (options: ExploreQuery) => Promise<ExplorePage>
+  toggleLike: (contentId: string, liked: boolean) => Promise<Pick<Content, 'likeCount' | 'isLiked'>>
+  toggleSave: (contentId: string, saved: boolean) => Promise<Pick<Content, 'saveCount' | 'isSaved'>>
+  subscribeToPriceEvents: (listener: (event: PriceEvent) => void) => () => void
+}
+
+export type PriceEvent = {
+  productId: string
+  previousPrice: number
+  price: number
 }
