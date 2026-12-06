@@ -1,6 +1,6 @@
 import { ImageIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useContentModal } from '../../content-detail/content-modal/use-content-modal'
 import { mockExploreApi } from '../../../services/mock-explore-api'
 import { Like } from './like/like'
 import { Mark } from './mark/mark'
@@ -29,7 +29,7 @@ const ContentCard = ({
   products,
 }: ContentCardProps) => {
   const priceRef = useRef<HTMLDivElement>(null)
-  const location = useLocation()
+  const openContent = useContentModal()
   useEffect(() => {
     let animation: Animation | undefined
     const unsubscribe = mockExploreApi.subscribeToPriceEvents(event => {
@@ -46,9 +46,9 @@ const ContentCard = ({
   return (
     <article className="overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary text-text-primary shadow-soft">
       <div className="relative isolate aspect-square overflow-hidden bg-primary-900 text-white">
-        <Link
-          to={`/content/${contentId}`}
-          state={{ backgroundLocation: location }}
+        <button
+          type="button"
+          onClick={() => openContent(contentId)}
           aria-label={`View ${caption}`}
           className="absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
         />

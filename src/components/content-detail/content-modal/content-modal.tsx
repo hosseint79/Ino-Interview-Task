@@ -5,22 +5,22 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type KeyboardEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { useExploreFeed } from '../../explore/use-explore-feed'
 import { mockExploreApi } from '../../../services/mock-explore-api'
 import { ContentReel } from './content-reel'
 import { useReelNavigation } from './use-reel-navigation'
+import './content-modal.css'
 
-const ContentModal = () => {
+const ContentModal = ({ initialContentId, onClose }: { initialContentId: string; onClose: () => void }) => {
   const location = useLocation()
-  const navigate = useNavigate()
-  const { contentId } = useParams()
-  const background = location.state?.backgroundLocation
-  const isExplore = background?.pathname === '/explore'
-  const params = new URLSearchParams(background?.search ?? '')
+  const [contentId, setContentId] = useState(initialContentId)
+  const isExplore = location.pathname === '/explore'
+  const params = new URLSearchParams(location.search)
   const {
     data,
     hasNextPage,
@@ -43,15 +43,18 @@ const ContentModal = () => {
     return selectedItem ? [selectedItem] : []
   }, [feedItems, selectedItem, contentId, isExplore])
   const dialogRef = useRef<HTMLDivElement>(null)
-  const close = () => background ? navigate(-1) : navigate('/explore', { replace: true })
-  const goTo = useCallback(
-    (id: string) =>
-      navigate(`/content/${id}`, {
-        replace: true,
-        state: { backgroundLocation: background },
-      }),
-    [navigate, background],
-  )
+  const [isClosing, setIsClosing] = useState(false)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const close = () => {
+    if (closeTimer.current) return
+    const finish = onClose
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish()
+      return
+    }
+    setIsClosing(true)
+    closeTimer.current = setTimeout(finish, 180)
+  }
   const loadMore = useCallback(() => {
     void fetchNextPage()
   }, [fetchNextPage])
@@ -62,7 +65,7 @@ const ContentModal = () => {
     canLoadMore: Boolean(
       hasNextPage && !isFetchingNextPage && !isFetchNextPageError,
     ),
-    onVisibleContent: goTo,
+    onVisibleContent: setContentId,
     onLoadMore: loadMore,
   })
 
@@ -72,6 +75,7 @@ const ContentModal = () => {
     document.body.style.overflow = 'hidden'
     dialogRef.current?.focus()
     return () => {
+      clearTimeout(closeTimer.current)
       document.body.style.overflow = previousOverflow
       previousFocus?.focus()
     }
@@ -111,14 +115,14 @@ const ContentModal = () => {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black sm:bg-black/75 sm:p-6" onClick={event => { if (event.target === event.currentTarget) close() }}>
+    <div className={`content-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black sm:bg-black/75 sm:p-6 ${isClosing ? 'is-closing' : ''}`} onClick={event => { if (event.target === event.currentTarget) close() }}>
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Content details"
         tabIndex={-1}
-        className="relative flex h-full w-full flex-col overflow-hidden bg-background-primary outline-none sm:h-[min(90vh,850px)] sm:max-w-2xl sm:rounded-2xl"
+        className="content-modal-panel relative flex h-full w-full flex-col overflow-hidden bg-background-primary outline-none sm:h-[min(90vh,850px)] sm:max-w-2xl sm:rounded-2xl"
         onKeyDown={handleKeyDown}
       >
         <div className="absolute left-2 top-2 z-20">
