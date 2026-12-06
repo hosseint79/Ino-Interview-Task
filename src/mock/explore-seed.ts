@@ -1,5 +1,3 @@
-import type { Content, Creator, Product } from './explore-types'
-
 export const creators: Creator[] = [
   {
     id: 'creator-01',

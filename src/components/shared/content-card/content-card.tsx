@@ -5,6 +5,7 @@ import { ContentCardPrice } from './content-card-price/content-card-price'
 import type { ContentCardProperties } from './content-card.types'
 import { Like } from '../like/content-card-like'
 import { Mark } from '../mark/content-card-mark'
+import { LazyImage } from '../lazy-image/lazy-image'
 
 const ContentCard = memo((properties: ContentCardProperties) => {
   const {
@@ -33,11 +34,10 @@ const ContentCard = memo((properties: ContentCardProperties) => {
           className="absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
         />
         {imageUrl ? (
-          <img
+          <LazyImage
             src={imageUrl}
             alt={imageAlt}
             className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
           />
         ) : (
           <div

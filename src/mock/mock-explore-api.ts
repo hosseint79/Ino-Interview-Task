@@ -1,6 +1,5 @@
 import { content, creators, products } from './explore-seed'
 import type {
-  Content,
   ExploreApi,
   ExplorePage,
   ExploreQuery,
