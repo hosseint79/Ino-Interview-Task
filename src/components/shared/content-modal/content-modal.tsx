@@ -5,6 +5,7 @@ import type { ContentModalProperties } from './content-modal.types'
 
 const ContentModal = ({ item, onClose }: ContentModalProperties) => {
   const { data: selectedItem = item } = useContent(item.id, false)
+
   return (
     <Modal label="Content details" onClose={onClose}>
       <div className="h-full min-h-0 w-full overflow-y-auto bg-black">

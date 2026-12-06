@@ -28,9 +28,11 @@ const Modal = ({ children, label, onClose }: ModalProperties) => {
           type="button"
           onClick={close}
           aria-label={`Close ${label}`}
-          className="absolute left-2 top-2 z-20 flex size-11 items-center justify-center rounded-full bg-black/50 text-white focus-visible:outline-2 focus-visible:outline-primary-500"
+          className="absolute left-2 top-2 z-20 flex size-11 items-center justify-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-primary-500"
         >
-          <XIcon size={22} />
+          <span className="grid size-8 place-items-center rounded-full bg-black/50">
+            <XIcon size={17} aria-hidden="true" />
+          </span>
         </button>
         {children}
       </div>

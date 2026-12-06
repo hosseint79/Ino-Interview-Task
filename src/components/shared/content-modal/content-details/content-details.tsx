@@ -1,14 +1,13 @@
-import { ImageIcon, PlayCircleIcon } from '@phosphor-icons/react'
 import { Like } from '../../like/content-card-like'
 import { Mark } from '../../mark/content-card-mark'
 import { ProductCard } from '../../../shared/product-card/product-card'
 import type { ContentDetailsProperties } from './content-details.types'
 
-const ContentDetails = (propeties: ContentDetailsProperties) => {
-  const { item } = propeties
+const ContentDetails = (properties: ContentDetailsProperties) => {
+  const { item } = properties
 
   return (
-    <article
+    <div
       data-content-id={item.id}
       className="relative min-h-full w-full overflow-hidden text-white"
       style={{ backgroundColor: item.mediaColor }}
@@ -19,17 +18,6 @@ const ContentDetails = (propeties: ContentDetailsProperties) => {
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-black/30" />
-      <div
-        className="absolute inset-0 flex items-center justify-center text-white/80"
-        role="img"
-        aria-label="Content media preview"
-      >
-        {item.mediaType === 'video' ? (
-          <PlayCircleIcon size={58} weight="fill" aria-hidden="true" />
-        ) : (
-          <ImageIcon size={54} weight="light" aria-hidden="true" />
-        )}
-      </div>
       <Mark
         contentId={item.id}
         isSaved={item.isSaved}
@@ -56,7 +44,7 @@ const ContentDetails = (propeties: ContentDetailsProperties) => {
           ))}
         </div>
       </div>
-    </article>
+    </div>
   )
 }
 export { ContentDetails }
