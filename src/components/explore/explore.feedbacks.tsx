@@ -8,7 +8,7 @@ import {
 
 const ExploreLoading = () => {
   return Array.from({ length: 8 }, (_, index) => (
-    <Skeleton key={index} className="h-[300px] w-full" />
+    <Skeleton key={index} className="aspect-square w-full" />
   ))
 }
 

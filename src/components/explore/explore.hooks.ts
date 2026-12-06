@@ -26,7 +26,7 @@ export const useExploreHook = () => {
       ([entry]) => {
         if (entry.isIntersecting) void fetchNextPage()
       },
-      { rootMargin: '200px' },
+      { rootMargin: '800px' },
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
