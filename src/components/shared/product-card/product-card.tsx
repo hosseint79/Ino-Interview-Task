@@ -14,7 +14,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   }[product.stockStatus]
 
   return (
-    <article className="flex min-w-64 gap-3 rounded-2xl border border-border-secondary bg-background-secondary p-3 shadow-bottom-soft">
+    <article className="flex min-w-0 gap-3 rounded-2xl border border-border-secondary bg-background-secondary p-3 shadow-bottom-soft">
       <div className="flex size-16 shrink-0 items-center justify-center rounded-xl text-text-primary/60" style={{ backgroundColor: product.color }} aria-label={`${product.title} product image`} role="img">
         <PackageIcon size={25} aria-hidden="true" />
       </div>

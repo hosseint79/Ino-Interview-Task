@@ -1,5 +1,5 @@
 import { CompassIcon, UserIcon } from '@phosphor-icons/react'
-import { NavLink, useLocation, matchPath } from 'react-router-dom'
+import { Link, useLocation, matchPath } from 'react-router-dom'
 import { Container } from '../../shared/container/container'
 
 const BottomNavigation = () => {
@@ -21,27 +21,22 @@ const BottomNavigation = () => {
             {[
               { to: '/explore', label: 'Explore', Icon: CompassIcon },
               { to: '/profile', label: 'Profile', Icon: UserIcon },
-            ].map(({ to, label, Icon }) => (
-              <NavLink
+            ].map(({ to, label, Icon }, index) => (
+              <Link
                 key={to}
                 to={to}
-                className={({ isActive }) =>
-                  `body-xs-m relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full ${
-                    isActive ? 'text-primary-500' : 'text-text-secondary'
-                  }`
-                }
+                aria-current={activeIndex === index ? 'page' : undefined}
+                className={`body-xs-m relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full ${
+                  activeIndex === index ? 'text-primary-500' : 'text-text-secondary'
+                }`}
               >
-                {({ isActive }) => (
-                  <>
-                    <Icon
-                      size={20}
-                      weight={isActive ? 'fill' : 'regular'}
-                      aria-hidden="true"
-                    />
-                    <span>{label}</span>
-                  </>
-                )}
-              </NavLink>
+                <Icon
+                  size={20}
+                  weight={activeIndex === index ? 'fill' : 'regular'}
+                  aria-hidden="true"
+                />
+                <span>{label}</span>
+              </Link>
             ))}
           </div>
         </div>
