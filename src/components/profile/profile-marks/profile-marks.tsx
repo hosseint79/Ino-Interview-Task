@@ -1,5 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
-import { mockExploreApi } from '../../../services/mock-explore-api'
+import { useProfileMarks } from '../../../services/apis/profile-marks/profile-marks.api'
 import { ProfileMarksGrid } from './profile-marks-grid/profile-marks-grid'
 import { ProfileMarksHeader } from './profile-marks-header/profile-marks-header'
 import {
@@ -14,10 +13,7 @@ const ProfileMarks = () => {
     isFetching,
     isError,
     refetch,
-  } = useQuery({
-    queryKey: ['explore', 'saved'],
-    queryFn: mockExploreApi.getSavedContent,
-  })
+  } = useProfileMarks()
 
   return (
     <section aria-label="Marks">

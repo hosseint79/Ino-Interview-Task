@@ -80,6 +80,15 @@ const startPriceUpdates = () => {
   priceTimer = window.setInterval(updateScheduledPrices, PRICE_UPDATE_INTERVAL)
 }
 
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    if (priceTimer !== undefined) {
+      window.clearInterval(priceTimer)
+      priceTimer = undefined
+    }
+  })
+}
+
 const updateInteraction = async <K extends 'like' | 'save'>(
   contentId: string,
   enabled: boolean,

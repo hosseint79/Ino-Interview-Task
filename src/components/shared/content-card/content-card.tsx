@@ -1,9 +1,9 @@
 import { ImageIcon } from '@phosphor-icons/react'
 import { useContentModal } from '../../content-detail/content-modal/use-content-modal'
-import { Like } from './like/like'
-import { Mark } from './mark/mark'
 import { ContentCardPrice } from './content-card-price/content-card-price'
 import type { ContentCardProperties } from './content-card.types'
+import { Like } from './content-card-like/content-card-like'
+import { Mark } from './content-card-mark/content-card-mark'
 
 const ContentCard = (properties: ContentCardProperties) => {
   const {
@@ -17,7 +17,6 @@ const ContentCard = (properties: ContentCardProperties) => {
     saveCount = 0,
     isLiked = false,
     isSaved = false,
-    products,
   } = properties
 
   const openContent = useContentModal()
@@ -70,9 +69,6 @@ const ContentCard = (properties: ContentCardProperties) => {
           </div>
         </div>
       </div>
-      {products && (
-        <div className="border-t border-border-secondary p-4">{products}</div>
-      )}
     </div>
   )
 }

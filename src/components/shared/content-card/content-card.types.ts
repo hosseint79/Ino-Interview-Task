@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 interface ContentCardProperties {
   contentId: string
   productId?: string
@@ -15,7 +13,6 @@ interface ContentCardProperties {
   saveCount?: number
   isLiked?: boolean
   isSaved?: boolean
-  products?: ReactNode
 }
 
 export type { ContentCardProperties }

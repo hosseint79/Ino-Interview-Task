@@ -1,7 +1,7 @@
 import { ImageIcon, PlayCircleIcon } from '@phosphor-icons/react'
 import type { ExploreItem } from '../../../../services/explore-types'
-import { Like } from '../../../shared/content-card/like/like'
-import { Mark } from '../../../shared/content-card/mark/mark'
+import { Like } from '../../../shared/content-card/content-card-like/content-card-like'
+import { Mark } from '../../../shared/content-card/content-card-mark/content-card-mark'
 import { ProductCard } from '../../../shared/product-card/product-card'
 
 const ContentReel = ({ item }: { item: ExploreItem }) => (
