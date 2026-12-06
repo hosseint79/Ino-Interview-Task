@@ -87,7 +87,7 @@ export const content: Content[] = Array.from({ length: 200 }, (_, index) => ({
   likeCount: 620 + index * 137,
   saveCount: 80 + index * 29,
   isLiked: index % 6 === 0,
-  isSaved: index % 7 === 0,
+  isSaved: false,
   productIds: [
     products[index % products.length].id,
     products[(index + 10) % products.length].id,

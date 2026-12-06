@@ -5,7 +5,7 @@ import {
   type InfiniteData,
 } from '@tanstack/react-query'
 import { startTransition, useOptimistic } from 'react'
-import type { ExplorePage } from '../../../../services/explore-types'
+import type { ExploreItem, ExplorePage } from '../../../../services/explore-types'
 import { mockExploreApi } from '../../../../services/mock-explore-api'
 
 type LikeProps = { contentId: string; isLiked: boolean; likeCount: number }
@@ -26,6 +26,9 @@ const Like = ({ contentId, isLiked, likeCount }: LikeProps) => {
     scope: { id: `like:${contentId}` },
     mutationFn: (next: boolean) => mockExploreApi.toggleLike(contentId, next),
     onSuccess: result => {
+      queryClient.setQueryData<ExploreItem[]>(['explore', 'saved'], data =>
+        data?.map(item => item.id === contentId ? { ...item, ...result } : item),
+      )
       queryClient.setQueriesData<InfiniteData<ExplorePage>>(
         { queryKey: ['explore', 'feed'] },
         data => {

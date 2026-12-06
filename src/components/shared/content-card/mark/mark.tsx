@@ -26,6 +26,7 @@ const Mark = ({ contentId, isSaved, saveCount }: MarkProps) => {
     scope: { id: `save:${contentId}` },
     mutationFn: (next: boolean) => mockExploreApi.toggleSave(contentId, next),
     onSuccess: result => {
+      void queryClient.invalidateQueries({ queryKey: ['explore', 'saved'] })
       queryClient.setQueriesData<InfiniteData<ExplorePage>>(
         { queryKey: ['explore', 'feed'] },
         data => {
