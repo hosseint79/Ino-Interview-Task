@@ -3,11 +3,13 @@ import type { Content, ExploreApi, ExploreItem, ExplorePage, ExploreQuery } from
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350
+const PRICE_UPDATE_INTERVAL = 10_000
 
 const interactionState = new Map<string, Pick<Content, 'likeCount' | 'isLiked' | 'saveCount' | 'isSaved'>>()
 const livePrices = new Map(products.map(product => [product.id, product.price]))
 let priceIndex = 0
 let priceCursor = 0
+let priceTimer: ReturnType<typeof window.setInterval> | undefined
 
 const normalize = (value: string | undefined) =>
   value?.trim().toLocaleLowerCase() ?? ''
@@ -61,20 +63,21 @@ const updatePrice = (productId: string) => {
   livePrices.set(product.id, price)
 }
 
-const updateResponsePrices = (items: ExploreItem[]) => {
-  const productIds = [
-    ...new Set(items.flatMap(item => item.products.slice(0, 1).map(product => product.id))),
-  ]
-  if (productIds.length === 0) return
+const updateScheduledPrices = () => {
+  // Keep the first card visibly live, then rotate two additional products.
+  updatePrice(products[0].id)
 
-  updatePrice(productIds[0])
-
-  const rotatingProductIds = productIds.slice(1)
-  const updateCount = Math.min(2, rotatingProductIds.length)
+  const rotatingProducts = products.slice(1)
+  const updateCount = Math.min(2, rotatingProducts.length)
   for (let offset = 0; offset < updateCount; offset += 1) {
-    updatePrice(rotatingProductIds[(priceCursor + offset) % rotatingProductIds.length])
+    updatePrice(rotatingProducts[(priceCursor + offset) % rotatingProducts.length].id)
   }
   priceCursor += updateCount
+}
+
+const startPriceUpdates = () => {
+  if (priceTimer !== undefined) return
+  priceTimer = window.setInterval(updateScheduledPrices, PRICE_UPDATE_INTERVAL)
 }
 
 const updateInteraction = async <K extends 'like' | 'save'>(
@@ -118,6 +121,7 @@ const getExploreFeed = async ({
   category,
   signal,
 }: ExploreQuery): Promise<ExplorePage> => {
+  startPriceUpdates()
   await wait(REQUEST_DELAY, signal)
 
   if (!Number.isInteger(page) || page < 1 || !Number.isInteger(pageSize) || pageSize < 1) {
@@ -152,7 +156,6 @@ const getExploreFeed = async ({
 
   const start = (page - 1) * pageSize
   const items = filtered.slice(start, start + pageSize)
-  updateResponsePrices(items)
 
   return {
     items: structuredClone(items).map(item => ({

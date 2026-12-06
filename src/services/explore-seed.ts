@@ -77,10 +77,18 @@ const captions = [
   'This is your sign to wear the bright thing.',
 ]
 
-export const content: Content[] = Array.from({ length: 200 }, (_, index) => ({
+const captionAdditions = [
+  'Saved for the next slow morning.',
+  'A detail worth keeping close.',
+  'The edit I keep returning to.',
+  'Made for an ordinary day done beautifully.',
+  'A little inspiration for the week ahead.',
+]
+
+export const content: Content[] = Array.from({ length: 100 }, (_, index) => ({
   id: `content-${String(index + 1).padStart(2, '0')}`,
   creatorId: creators[index % creators.length].id,
-  caption: captions[index % captions.length],
+  caption: `${captions[index % captions.length]} ${captionAdditions[Math.floor(index / captions.length)]}`,
   mediaType: index % 5 === 0 ? 'video' : 'image',
   mediaColor: products[index % products.length].color,
   publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
