@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { mockExploreApi } from '../../mock-explore-api'
+import { mockExploreApi } from '../../../mock/mock-explore-api'
 
 export const useContent = (contentId: string, enabled: boolean) =>
   useQuery({

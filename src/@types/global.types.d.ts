@@ -1,4 +1,4 @@
-import type { Content, Creator, Product } from '../services/explore-types'
+import type { Content, Creator, Product } from '../mock/explore-types'
 
 declare global {
   type ExploreItem = Content & {

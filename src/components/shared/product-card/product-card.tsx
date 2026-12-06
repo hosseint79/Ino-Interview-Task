@@ -1,5 +1,5 @@
 import { PackageIcon } from '@phosphor-icons/react'
-import type { Product } from '../../../services/explore-types'
+import type { Product } from '../../../mock/explore-types'
 
 type ProductCardProps = { product: Product }
 

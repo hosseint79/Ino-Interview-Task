@@ -1,6 +1,6 @@
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query'
 import { startTransition, useOptimistic } from 'react'
-import type { ExplorePage, Content } from '../../../services/explore-types'
+import type { ExplorePage, Content } from '../../../mock/explore-types'
 import { useLikeMutation } from '../../../services/apis/content/content.api'
 import type { LikeProperties } from './content-card-like.types'
 

@@ -1,11 +1,12 @@
 import { ImageIcon } from '@phosphor-icons/react'
+import { memo } from 'react'
 import { useContentModal } from '../../../contexts/content-modal/use-content-modal'
 import { ContentCardPrice } from './content-card-price/content-card-price'
 import type { ContentCardProperties } from './content-card.types'
 import { Like } from '../like/content-card-like'
 import { Mark } from '../mark/content-card-mark'
 
-const ContentCard = (properties: ContentCardProperties) => {
+const ContentCard = memo((properties: ContentCardProperties) => {
   const {
     item,
     contentId,
@@ -73,6 +74,6 @@ const ContentCard = (properties: ContentCardProperties) => {
       </div>
     </div>
   )
-}
+})
 
 export { ContentCard }
