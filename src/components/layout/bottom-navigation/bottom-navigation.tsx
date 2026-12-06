@@ -9,14 +9,14 @@ const BottomNavigation = () => {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-4 z-30">
       <Container>
-        <div className="mx-auto max-w-64 rounded-full border border-border-secondary bg-background-secondary/90 shadow-soft backdrop-blur-xl">
+        <div className="mx-auto max-w-64 rounded-full border border-border-secondary bg-background-secondary shadow-soft">
           <div className="relative mx-auto grid w-full grid-cols-2 py-1.5">
             <span
               aria-hidden="true"
               className="absolute inset-y-1.5 left-0 w-1/2 px-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(${activeIndex * 100}%)` }}
             >
-              <span className="block h-full rounded-full bg-primary-50" />
+              <span className="block h-full rounded-full bg-primary-100" />
             </span>
             {[
               { to: '/explore', label: 'Explore', Icon: CompassIcon },

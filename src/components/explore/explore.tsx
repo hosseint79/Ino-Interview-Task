@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useExploreFeed } from './use-explore-feed'
 import { useSearchParams } from 'react-router-dom'
 import { mockExploreApi } from '../../services/mock-explore-api'
+import { ContentCard } from '../shared/content-card/content-card'
 
 type InteractionOverride = {
   likeCount?: number
@@ -27,7 +28,9 @@ const Explore = () => {
     refetch,
   } = useExploreFeed(query)
   const sentinelRef = useRef<HTMLDivElement>(null)
-  const [interactions, setInteractions] = useState<Record<string, InteractionOverride>>({})
+  const [interactions, setInteractions] = useState<
+    Record<string, InteractionOverride>
+  >({})
   const [pendingAction, setPendingAction] = useState<string | null>(null)
   const [livePrices, setLivePrices] = useState<Record<string, number>>({})
 
@@ -51,110 +54,42 @@ const Explore = () => {
     return () => observer.disconnect()
   }, [fetchNextPage, hasNextPage, isFetching, isFetchNextPageError])
 
-  useEffect(() => mockExploreApi.subscribeToPriceEvents(event => {
-    setLivePrices(previous => ({ ...previous, [event.productId]: event.price }))
-  }), [])
+  useEffect(
+    () =>
+      mockExploreApi.subscribeToPriceEvents(event => {
+        setLivePrices(previous => ({
+          ...previous,
+          [event.productId]: event.price,
+        }))
+      }),
+    [],
+  )
 
   const items = data?.pages.flatMap(page => page.items) ?? []
 
-  const toggleLike = async (itemId: string, liked: boolean, likeCount: number) => {
-    if (pendingAction) return
-    const nextLiked = !liked
-    const previousInteraction = interactions[itemId]
-    setInteractions(previous => ({
-      ...previous,
-      [itemId]: {
-        ...previous[itemId],
-        isLiked: nextLiked,
-        likeCount: Math.max(0, likeCount + (nextLiked ? 1 : -1)),
-      },
-    }))
-    setPendingAction(`${itemId}:like`)
-    try {
-      const result = await mockExploreApi.toggleLike(itemId, nextLiked)
-      setInteractions(previous => ({ ...previous, [itemId]: { ...previous[itemId], ...result } }))
-    } catch {
-      setInteractions(previousState => {
-        const next = { ...previousState }
-        if (previousInteraction) next[itemId] = previousInteraction
-        else delete next[itemId]
-        return next
-      })
-    } finally {
-      setPendingAction(null)
-    }
-  }
-
-  const toggleSave = async (itemId: string, saved: boolean, saveCount: number) => {
-    if (pendingAction) return
-    const nextSaved = !saved
-    const previousInteraction = interactions[itemId]
-    setInteractions(previous => ({
-      ...previous,
-      [itemId]: {
-        ...previous[itemId],
-        isSaved: nextSaved,
-        saveCount: Math.max(0, saveCount + (nextSaved ? 1 : -1)),
-      },
-    }))
-    setPendingAction(`${itemId}:save`)
-    try {
-      const result = await mockExploreApi.toggleSave(itemId, nextSaved)
-      setInteractions(previous => ({ ...previous, [itemId]: { ...previous[itemId], ...result } }))
-    } catch {
-      setInteractions(previousState => {
-        const next = { ...previousState }
-        if (previousInteraction) next[itemId] = previousInteraction
-        else delete next[itemId]
-        return next
-      })
-    } finally {
-      setPendingAction(null)
-    }
-  }
+  console.log('Explore items:', items)
 
   return (
     <div className="w-full">
       <ExploreHeader />
-      <div className="grid grid-cols-3 gap-3 pt-4 pb-8 md:grid-cols-4">
+      <div className="grid-cols-2 grid gap-3 pt-4 pb-8 md:grid-cols-4">
         {items.map(item => {
-          const interaction = interactions[item.id] ?? {}
-          const liked = interaction.isLiked ?? item.isLiked
-          const saved = interaction.isSaved ?? item.isSaved
-          const likeCount = interaction.likeCount ?? item.likeCount
-          const saveCount = interaction.saveCount ?? item.saveCount
-
+          const product = item.products[0]
           return (
-            <article
+            <ContentCard
               key={item.id}
-              className="body-md-r min-h-[300px] rounded-xl p-3 text-black"
-              style={{ backgroundColor: item.mediaColor }}
-            >
-              <p className="body-md-s">{item.creator.name}</p>
-              <p>{item.caption}</p>
-              <p>{item.mediaType} · {new Date(item.publishedAt).toLocaleDateString()}</p>
-
-              <div className="mt-2 flex gap-2">
-                <button type="button" disabled={pendingAction !== null} onClick={() => void toggleLike(item.id, liked, likeCount)}>
-                  {liked ? 'Unlike' : 'Like'}: {likeCount}
-                </button>
-                <button type="button" disabled={pendingAction !== null} onClick={() => void toggleSave(item.id, saved, saveCount)}>
-                  {saved ? 'Unsave' : 'Save'}: {saveCount}
-                </button>
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {item.products.map(product => (
-                  <div key={product.id} className="min-w-[140px] bg-white/70 p-2">
-                    <p className="body-md-s">{product.title}</p>
-                    <p>{product.brand}</p>
-                    <p>{product.category}</p>
-                    <p>{livePrices[product.id] ?? product.price} {product.currency}</p>
-                    <p>{product.stockStatus}</p>
-                  </div>
-                ))}
-              </div>
-            </article>
+              creatorName={item.creator.name}
+              publishedAt={item.publishedAt}
+              caption={item.caption}
+              price={
+                product ? livePrices[product.id] ?? product.price : undefined
+              }
+              currency={product?.currency}
+              likeCount={item.likeCount}
+              saveCount={item.saveCount}
+              isLiked={item.isLiked}
+              isSaved={item.isSaved}
+            />
           )
         })}
         {(isPending || isFetchingNextPage) &&
