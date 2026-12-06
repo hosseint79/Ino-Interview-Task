@@ -18,7 +18,7 @@ const Profile = () => {
 
   return (
     <div>
-      <Link to={'/explore'}>Profile</Link>
+      <Link className="body-md-r" to={'/explore'}>Profile</Link>
       <button
         type="button"
         onClick={toggleTheme}

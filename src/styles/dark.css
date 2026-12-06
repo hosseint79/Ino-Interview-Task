@@ -2,6 +2,7 @@ html[data-theme='dark'] {
   color-scheme: dark;
   --color-background-primary: #17121c;
   --color-background-secondary: #261e2d;
+  --color-input-background: #261e2d;
   --color-text-primary: #f5eff8;
   --color-text-secondary: #c9bdce;
   --color-text-muted: #b7aabc;
@@ -53,4 +54,5 @@ html[data-theme='dark'] {
   --color-danger-900: #fef2f2;
 
   --shadow-soft: 0 4px 20px rgb(0 0 0 / 30%);
+  --shadow-bottom-soft: 0 8px 12px -10px rgb(0 0 0 / 35%);
 }

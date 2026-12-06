@@ -7,17 +7,21 @@ const ExploreSearch = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('query') ?? ''
   const [input, setInput] = useState(query)
-  const updateQuery = useMemo(() => debounce((value: string) => {
-    setSearchParams(
-      current => {
-        const next = new URLSearchParams(current)
-        if (value) next.set('query', value)
-        else next.delete('query')
-        return next
-      },
-      { replace: true },
-    )
-  }, 1000), [setSearchParams])
+  const updateQuery = useMemo(
+    () =>
+      debounce((value: string) => {
+        setSearchParams(
+          current => {
+            const next = new URLSearchParams(current)
+            if (value) next.set('query', value)
+            else next.delete('query')
+            return next
+          },
+          { replace: true },
+        )
+      }, 1000),
+    [setSearchParams],
+  )
 
   useEffect(() => () => updateQuery.cancel(), [updateQuery])
 
@@ -26,6 +30,17 @@ const ExploreSearch = () => {
       placeholder="Search accounts..."
       aria-label="Search accounts"
       value={input}
+      onClear={() => {
+        setInput('')
+        setSearchParams(
+          current => {
+            const next = new URLSearchParams(current)
+            next.delete('query')
+            return next
+          },
+          { replace: true },
+        )
+      }}
       onChange={e => {
         const value = e.target.value
         setInput(value)

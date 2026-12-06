@@ -1,4 +1,4 @@
-import { ExploreSearch } from './explore-search/explore-search'
+import { ExploreHeader } from './explore-header/explore-header'
 import { Skeleton } from '../shared/skeleton/skeleton'
 import { useEffect, useRef, useState } from 'react'
 import { useExploreFeed } from './use-explore-feed'
@@ -115,9 +115,7 @@ const Explore = () => {
 
   return (
     <div className="w-full">
-      <div className="sticky top-0 z-10 bg-background-primary/95 py-3 backdrop-blur-sm">
-        <ExploreSearch />
-      </div>
+      <ExploreHeader />
       <div className="grid grid-cols-3 gap-3 pt-4 pb-8 md:grid-cols-4">
         {items.map(item => {
           const interaction = interactions[item.id] ?? {}
@@ -129,10 +127,10 @@ const Explore = () => {
           return (
             <article
               key={item.id}
-              className="min-h-[300px] rounded-xl p-3 text-black"
+              className="body-md-r min-h-[300px] rounded-xl p-3 text-black"
               style={{ backgroundColor: item.mediaColor }}
             >
-              <p className="font-semibold">{item.creator.name}</p>
+              <p className="body-md-s">{item.creator.name}</p>
               <p>{item.caption}</p>
               <p>{item.mediaType} · {new Date(item.publishedAt).toLocaleDateString()}</p>
 
@@ -148,7 +146,7 @@ const Explore = () => {
               <div className="mt-3 flex flex-wrap gap-2">
                 {item.products.map(product => (
                   <div key={product.id} className="min-w-[140px] bg-white/70 p-2">
-                    <p className="font-semibold">{product.title}</p>
+                    <p className="body-md-s">{product.title}</p>
                     <p>{product.brand}</p>
                     <p>{product.category}</p>
                     <p>{livePrices[product.id] ?? product.price} {product.currency}</p>

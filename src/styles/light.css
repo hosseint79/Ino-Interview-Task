@@ -13,8 +13,9 @@
   --color-primary-900: #2a0d50;
 
   /* Background Colors */
-  --color-background-primary: #fdf9fb;
-  --color-background-secondary: #ffffff;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #fdf9fb;
+  --color-input-background: #f3f4f6;
 
   /* Text Colors */
   --color-text-primary: #3a422c;
@@ -62,4 +63,5 @@
   --color-danger-900: #7f1d1d;
 
   --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-bottom-soft: 0 8px 12px -10px rgb(0 0 0 / 15%);
 }
