@@ -1,6 +1,7 @@
-import { BookmarkSimpleIcon, ImageIcon } from '@phosphor-icons/react'
+import { ImageIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Like } from './like/like'
+import { Mark } from './mark/mark'
 
 type ContentCardProps = {
   contentId: string
@@ -16,14 +17,13 @@ type ContentCardProps = {
   saveCount?: number
   isLiked?: boolean
   isSaved?: boolean
-  onSave?: () => void
   products?: ReactNode
 }
 
 const ContentCard = ({
   contentId, imageUrl, imageAlt = '', price, currency, caption,
   likeCount = 0, saveCount = 0, isLiked = false, isSaved = false,
-  onSave, products,
+  products,
 }: ContentCardProps) => {
   const priceRef = useRef<HTMLDivElement>(null)
   const previousPrice = useRef(price)
@@ -56,10 +56,7 @@ const ContentCard = ({
             {new Intl.NumberFormat('en', { style: 'currency', currency }).format(price)}
           </div>
         )}
-        <button type="button" aria-label={isSaved ? 'Remove from saved' : 'Save'} aria-pressed={isSaved} onClick={onSave} disabled={!onSave} className="absolute right-2 top-2 flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-white enabled:hover:text-primary-200 disabled:opacity-80">
-          <BookmarkSimpleIcon size={20} weight={isSaved ? 'fill' : 'regular'} aria-hidden="true" />
-          <span className="body-xs-m">{saveCount}</span>
-        </button>
+        <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} />
         <div className="absolute inset-x-0 bottom-0 p-3">
           <div className="flex items-center gap-1">
             <Like contentId={contentId} isLiked={isLiked} likeCount={likeCount} />

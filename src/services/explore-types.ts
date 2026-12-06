@@ -53,6 +53,7 @@ export type ExplorePage = {
 
 export type ExploreApi = {
   getExploreFeed: (options: ExploreQuery) => Promise<ExplorePage>
+  getSavedContent: () => Promise<ExploreItem[]>
   toggleLike: (contentId: string, liked: boolean) => Promise<Pick<Content, 'likeCount' | 'isLiked'>>
   toggleSave: (contentId: string, saved: boolean) => Promise<Pick<Content, 'saveCount' | 'isSaved'>>
   subscribeToPriceEvents: (listener: (event: PriceEvent) => void) => () => void

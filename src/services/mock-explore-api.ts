@@ -181,8 +181,18 @@ const getExploreFeed = async ({
   }
 }
 
+const getSavedContent = async (): Promise<ExploreItem[]> => {
+  await wait(REQUEST_DELAY)
+  return structuredClone(
+    content
+      .map(createExploreItem)
+      .filter(item => item.isSaved),
+  )
+}
+
 export const mockExploreApi: ExploreApi = {
   getExploreFeed,
+  getSavedContent,
   toggleLike: async (contentId, liked) => {
     const result = await updateInteraction(contentId, liked, 'like')
     return { likeCount: result.likeCount, isLiked: result.isLiked }
