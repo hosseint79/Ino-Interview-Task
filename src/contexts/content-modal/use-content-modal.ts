@@ -1,5 +1,4 @@
 import { createContext, useContext } from 'react'
-import type { ExploreItem } from '../../services/explore-types'
 
 const ContentModalContext = createContext<((item: ExploreItem) => void) | null>(null)
 

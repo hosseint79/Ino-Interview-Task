@@ -1,7 +1,6 @@
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query'
 import { startTransition, useOptimistic } from 'react'
 import type {
-  ExploreItem,
   ExplorePage,
   Content,
 } from '../../../services/explore-types'

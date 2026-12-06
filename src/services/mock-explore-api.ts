@@ -1,5 +1,5 @@
 import { content, creators, products } from './explore-seed'
-import type { Content, ExploreApi, ExploreItem, ExplorePage, ExploreQuery } from './explore-types'
+import type { Content, ExploreApi, ExplorePage, ExploreQuery } from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 350

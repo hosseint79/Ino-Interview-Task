@@ -1,7 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { ContentModal } from '../../components/shared/content-modal/content-modal'
-import type { ExploreItem } from '../../services/explore-types'
 import { ContentModalContext } from './use-content-modal'
 
 const ContentModalProvider = ({ children }: { children: ReactNode }) => {

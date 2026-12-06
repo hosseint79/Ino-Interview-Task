@@ -1,4 +1,4 @@
-import type { ExploreItem } from '../../../services/explore-types'
+
 
 interface ContentCardProperties {
   item: ExploreItem

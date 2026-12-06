@@ -30,11 +30,6 @@ export type Content = {
   productIds: string[]
 }
 
-export type ExploreItem = Content & {
-  creator: Creator
-  products: Product[]
-}
-
 export type ExploreQuery = {
   page: number
   pageSize?: number

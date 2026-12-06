@@ -1,5 +1,3 @@
-import type { ExploreItem } from '../../../../services/explore-types'
-
 interface ContentDetailsProperties {
   item: ExploreItem
 }
