@@ -10,10 +10,10 @@ const BottomNavigation = () => {
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-4 z-30">
       <Container>
         <div className="mx-auto max-w-64 rounded-full border border-border-secondary bg-background-secondary shadow-soft">
-          <div className="relative mx-auto grid w-full grid-cols-2 py-1.5">
+          <div className="relative mx-auto grid w-full grid-cols-2 p-1.5">
             <span
               aria-hidden="true"
-              className="absolute inset-y-1.5 left-0 w-1/2 px-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
+              className="absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/2)] transition-transform duration-300 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(${activeIndex * 100}%)` }}
             >
               <span className="block h-full rounded-full bg-primary-100" />
