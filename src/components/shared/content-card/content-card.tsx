@@ -64,19 +64,27 @@ const ContentCard = memo((properties: ContentCardProperties) => {
         {price !== undefined && currency && (
           <ContentCardPrice price={price} currency={currency} />
         )}
-        <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} compact />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-2 sm:p-3">
+        <Mark
+          contentId={contentId}
+          isSaved={isSaved}
+          saveCount={saveCount}
+          compact
+        />
+        <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3">
           <div className="flex w-full items-center justify-between gap-1">
-            <div className="pointer-events-auto">
+            <div className="relative z-20">
               <Like
-              contentId={contentId}
-              isLiked={isLiked}
-              likeCount={likeCount}
-              compact
+                contentId={contentId}
+                isLiked={isLiked}
+                likeCount={likeCount}
+                compact
               />
             </div>
             {mediaType === 'video' && (
-              <span className="flex min-h-11 min-w-7 items-center justify-center" title="Video">
+              <span
+                className="flex min-h-11 min-w-7 items-center justify-center"
+                title="Video"
+              >
                 <PlayCircleIcon size={22} weight="fill" aria-hidden="true" />
                 <span className="sr-only">Video content</span>
               </span>
