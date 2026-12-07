@@ -6,8 +6,8 @@ const ExploreSearch = () => {
 
   return (
     <Input
-      placeholder="Search accounts..."
-      aria-label="Search accounts"
+      placeholder="Search Explore..."
+      aria-label="Search Explore"
       value={input}
       onClear={handleClear}
       onChange={handleChange}
