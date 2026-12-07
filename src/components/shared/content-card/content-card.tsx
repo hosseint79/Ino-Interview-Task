@@ -72,7 +72,7 @@ const ContentCard = memo((properties: ContentCardProperties) => {
         />
         <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3">
           <div className="flex w-full items-center justify-between gap-1">
-            <div className="relative z-20">
+            <div className="relative z-20 mb-2">
               <Like
                 contentId={contentId}
                 isLiked={isLiked}

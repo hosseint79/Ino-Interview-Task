@@ -11,6 +11,10 @@ simulated live product prices.
 | --- | --- |
 | ![INO Explore feed in light mode](./public/screenshots/explore-desktop.jpg) | ![INO Explore feed in dark mode](./public/screenshots/explore-dark.jpg) |
 
+| Explore — mobile | Explore — content details |
+| --- | --- |
+| ![INO Explore feed on mobile](./public/screenshots/explore-mobile.png) | ![INO Explore content details modal](./public/screenshots/explore-content-modal.png) |
+
 | Profile — light | Profile — dark |
 | --- | --- |
 | ![INO Profile in light mode](./public/screenshots/profile-light.jpg) | ![INO Profile in dark mode](./public/screenshots/profile-dark.jpg) |
