@@ -11,7 +11,7 @@ vi.mock('../../../mock/mock-explore-api', () => ({
   mockExploreApi: { getExploreFeed },
 }))
 
-const createPage = (price: number): ExplorePage =>
+const createPage = (price: number, category = 'Style'): ExplorePage =>
   ({
     items: [
       {
@@ -40,7 +40,7 @@ const createPage = (price: number): ExplorePage =>
             brand: 'INO',
             price,
             currency: 'USD',
-            category: 'Style',
+            category,
             stockStatus: 'in-stock',
             color: 'black',
           },
@@ -83,6 +83,33 @@ describe('useExploreFeed', () => {
       expect(result.current.data?.pages[0].items[0].products[0].price).toBe(
         24,
       ),
+    )
+  })
+
+  it('passes the search and category filters to the feed request', async () => {
+    getExploreFeed.mockResolvedValueOnce(createPage(68, 'Home'))
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
+
+    const { result } = renderHook(() => useExploreFeed('espresso', 'Home'), {
+      wrapper,
+    })
+
+    await waitFor(() => expect(result.current.data).toBeDefined())
+
+    expect(getExploreFeed).toHaveBeenCalledWith(
+      expect.objectContaining({
+        page: 1,
+        query: 'espresso',
+        category: 'Home',
+      }),
+    )
+    expect(result.current.data?.pages[0].items[0].products[0].category).toBe(
+      'Home',
     )
   })
 })
