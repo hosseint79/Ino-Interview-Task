@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useExploreFeed } from '../../services/apis/explore/explore.api'
 
@@ -32,7 +32,10 @@ export const useExploreHook = () => {
     return () => observer.disconnect()
   }, [fetchNextPage, hasNextPage, isFetching, isFetchNextPageError])
 
-  const items = feed.data?.pages.flatMap(page => page.items) ?? []
+  const items = useMemo(
+    () => feed.data?.pages.flatMap(page => page.items) ?? [],
+    [feed.data],
+  )
 
   return { ...feed, items, sentinelRef }
 }

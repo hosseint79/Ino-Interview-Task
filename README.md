@@ -34,6 +34,11 @@ The deterministic seed contains 200 content items, 230 products, and 8 creators.
 The mock request includes a small latency so loading behavior can be reviewed
 without introducing a backend server.
 
+The Explore grid uses TanStack Virtual to render visible rows and a small
+overscan buffer while retaining infinite pagination. Rows follow the responsive
+two- or four-column layout and are recalculated when the grid is resized. This
+adds a dependency and means off-screen cards are not present in the DOM.
+
 ## Scope and next integration points
 
 This mock service is intentionally in-memory for the assessment. A production
