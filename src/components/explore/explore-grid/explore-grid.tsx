@@ -5,7 +5,7 @@ import { useExploreGrid } from './explore-grid.hooks'
 
 const ExploreGrid = (properties: ExploreGridProperties) => {
   const { items, isLoading } = properties
-  const { gridRef, columns, offset, totalHeight, rows } = useExploreGrid(items)
+  const { gridRef, columns, offset, totalHeight, rows } = useExploreGrid(items, isLoading)
 
   return (
     <div className="pt-3 pb-8 sm:pt-4">

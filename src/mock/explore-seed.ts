@@ -15,8 +15,8 @@ export const creators: Creator[] = [
 ]
 
 const productTemplates = [
-  ['Twist satin bag', 'Mara Studio', 'Style', 189, '#f4d0c8'],
-  ['Mellow knit set', 'Onda', 'Style', 124, '#b6b5eb'],
+  ['Walnut monk strap', 'Mara Menswear', 'Style', 189, '#b88e66'],
+  ['Mono court sneaker', 'Avenue 06', 'Style', 124, '#d6d5d0'],
   ['Cloud espresso set', 'Casa Nika', 'Home', 68, '#f6e8d1'],
   ['Muse ankle boot', 'Darya Objects', 'Style', 210, '#d9d4c8'],
   ['Arc table lamp', 'Lumen Lab', 'Home', 146, '#d7e4dc'],
@@ -25,11 +25,19 @@ const productTemplates = [
   ['Lemon mini bag', 'Tina Goods', 'Style', 159, '#f7eba4'],
   ['Soft focus blush', 'Nika Beauty', 'Beauty', 36, '#f3c1c7'],
   ['Orbit headphones', 'Ava Audio', 'Tech', 220, '#c6c2d8'],
+  ['Sienna leather tote', 'Mara Studio', 'Style', 198, '#d6b49b'],
+  ['Noir mini crossbody', 'Tina Goods', 'Style', 174, '#c2b9b2'],
+  ['Amber eau de parfum', 'Nika Beauty', 'Beauty', 92, '#e9c79e'],
+  ['Santal perfume oil', 'Casa Nika', 'Beauty', 74, '#d5b88d'],
 ] as const
 
 export const productImages = [
   '/products-images/mens-shoe-brown.jpg',
   '/products-images/mens-sneakers.jpg',
+  '/products-images/handbag-brown.jpg',
+  '/products-images/handbag-white.jpg',
+  '/products-images/perfume-amber.jpg',
+  '/products-images/perfume-grey.jpg',
 ] as const
 
 export const products: Product[] = Array.from({ length: 230 }, (_, index) => {
@@ -49,7 +57,7 @@ export const products: Product[] = Array.from({ length: 230 }, (_, index) => {
         ? title
         : `${title} ${Math.floor(index / productTemplates.length) + 1}`,
     brand,
-    imageUrl: productImages[index % productImages.length],
+    imageUrl: productImages[(index * 17 + 3) % productImages.length],
     category,
     price: price + (index % 3) * 7,
     currency: 'USD',
@@ -116,7 +124,7 @@ export const contentImages = [
 
 export const contentVideos = [
   '/content-videos/fashion-video-01.mp4',
-  '/content-videos/fashion-video-02.mp4',
+  '/content-videos/fashion-video-03.mp4',
 ] as const
 
 const videoContentIndexes = new Set([0, 7, 18, 31, 46, 63, 79, 94])

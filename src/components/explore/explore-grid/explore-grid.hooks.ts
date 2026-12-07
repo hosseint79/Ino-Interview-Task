@@ -1,7 +1,7 @@
 import { useWindowVirtualizer } from '@tanstack/react-virtual'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 
-const useExploreGrid = (items: ExploreItem[]) => {
+const useExploreGrid = (items: ExploreItem[], isLoading: boolean) => {
   const gridRef = useRef<HTMLDivElement>(null)
   const [layout, setLayout] = useState({ width: 0, columns: 2, gap: 8, offset: 0 })
 
@@ -26,7 +26,7 @@ const useExploreGrid = (items: ExploreItem[]) => {
       observer.disconnect()
       window.removeEventListener('resize', updateLayout)
     }
-  }, [])
+  }, [isLoading])
 
   const getRowKey = useCallback(
     (index: number) => items[index * layout.columns]?.id ?? index,
