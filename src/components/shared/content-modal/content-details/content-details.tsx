@@ -1,5 +1,5 @@
-import { Like } from '../../like/content-card-like'
-import { Mark } from '../../mark/content-card-mark'
+import { Like } from '../../content-card-like/content-card-like'
+import { Mark } from '../../content-card-mark/content-card-mark'
 import { ProductCard } from '../../../shared/product-card/product-card'
 import type { ContentDetailsProperties } from './content-details.types'
 

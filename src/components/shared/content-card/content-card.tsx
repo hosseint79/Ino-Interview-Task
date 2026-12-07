@@ -3,8 +3,8 @@ import { memo } from 'react'
 import { useContentModal } from '../../../contexts/content-modal/use-content-modal'
 import { ContentCardPrice } from './content-card-price/content-card-price'
 import type { ContentCardProperties } from './content-card.types'
-import { Like } from '../like/content-card-like'
-import { Mark } from '../mark/content-card-mark'
+import { Like } from '../content-card-like/content-card-like'
+import { Mark } from '../content-card-mark/content-card-mark'
 import { LazyImage } from '../lazy-image/lazy-image'
 
 const ContentCard = memo((properties: ContentCardProperties) => {
