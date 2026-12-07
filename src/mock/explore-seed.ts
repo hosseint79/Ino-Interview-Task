@@ -108,20 +108,33 @@ export const contentImages = [
   '/content-images/fashion-20.jpg',
 ] as const
 
-export const content: Content[] = Array.from({ length: 100 }, (_, index) => ({
-  id: `content-${String(index + 1).padStart(2, '0')}`,
-  creatorId: creators[index % creators.length].id,
-  caption: `${captions[index % captions.length]} ${captionAdditions[Math.floor(index / captions.length)]}`,
-  mediaType: index % 5 === 0 ? 'video' : 'image',
-  mediaUrl: contentImages[index % contentImages.length],
-  mediaColor: products[index % products.length].color,
-  publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
-  likeCount: 620 + index * 137,
-  saveCount: 80 + index * 29,
-  isLiked: index % 6 === 0,
-  isSaved: false,
-  productIds: [
-    products[index % products.length].id,
-    products[(index + 10) % products.length].id,
-  ],
-}))
+export const contentVideos = [
+  '/content-videos/fashion-video-01.mp4',
+  '/content-videos/fashion-video-02.mp4',
+] as const
+
+const videoContentIndexes = new Set([0, 7, 18, 31, 46, 63, 79, 94])
+
+export const content: Content[] = Array.from({ length: 100 }, (_, index) => {
+  const isVideo = videoContentIndexes.has(index)
+
+  return {
+    id: `content-${String(index + 1).padStart(2, '0')}`,
+    creatorId: creators[index % creators.length].id,
+    caption: `${captions[index % captions.length]} ${captionAdditions[Math.floor(index / captions.length)]}`,
+    mediaType: isVideo ? 'video' : 'image',
+    mediaUrl: isVideo
+      ? contentVideos[index % contentVideos.length]
+      : contentImages[index % contentImages.length],
+    mediaColor: products[index % products.length].color,
+    publishedAt: new Date(Date.UTC(2026, 11, 5 - index)).toISOString(),
+    likeCount: 620 + index * 137,
+    saveCount: 80 + index * 29,
+    isLiked: index % 6 === 0,
+    isSaved: false,
+    productIds: [
+      products[index % products.length].id,
+      products[(index + 10) % products.length].id,
+    ],
+  }
+})

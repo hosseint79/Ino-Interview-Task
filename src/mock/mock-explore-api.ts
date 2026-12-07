@@ -1,12 +1,8 @@
 import { content, creators, products } from './explore-seed'
-import type {
-  ExploreApi,
-  ExplorePage,
-  ExploreQuery,
-} from './explore-types'
+import type { ExploreApi, ExplorePage, ExploreQuery } from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
-const REQUEST_DELAY = 350
+const REQUEST_DELAY = 1000
 const PRICE_UPDATE_INTERVAL = 10_000
 
 const interactionState = new Map<
