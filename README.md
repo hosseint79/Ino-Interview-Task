@@ -5,6 +5,16 @@ assessment. It presents a creator feed with product discovery, URL-backed
 search and filtering, infinite pagination, optimistic interactions, and
 simulated live product prices.
 
+## Screenshots
+
+| Explore — light | Explore — dark |
+| --- | --- |
+| ![INO Explore feed in light mode](./public/screenshots/explore-desktop.jpg) | ![INO Explore feed in dark mode](./public/screenshots/explore-dark.jpg) |
+
+| Profile — light | Profile — dark |
+| --- | --- |
+| ![INO Profile in light mode](./public/screenshots/profile-light.jpg) | ![INO Profile in dark mode](./public/screenshots/profile-dark.jpg) |
+
 ## Quick start
 
 ```bash
@@ -40,12 +50,6 @@ Open the local Vite URL printed in the terminal (normally
 - Light and dark themes, accessible named controls, keyboard-native buttons,
   visible focus states, and reduced-motion-friendly UI.
 - Colocated Storybook stories for the reusable shared components.
-
-## Screenshot
-
-### Explore feed — desktop
-
-![INO Explore feed on desktop](./public/screenshots/explore-desktop.jpg)
 
 ## Architecture
 
