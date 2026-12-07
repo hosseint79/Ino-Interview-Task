@@ -1,4 +1,5 @@
 import { PackageIcon } from '@phosphor-icons/react'
+import { StatusBadge } from '../status-badge/status-badge'
 import type { ProductCardProperties } from './product-card.types'
 import { formatProductPrice, stockPresentation } from './product-card.utilities'
 
@@ -38,11 +39,9 @@ const ProductCard = ({ product }: ProductCardProperties) => {
           <strong className="body-sm-s text-primary-600">
             {formatProductPrice(product.price, product.currency)}
           </strong>
-          <span
-            className={`body-xs-m rounded-full px-2 py-0.5 ${stock.className}`}
-          >
+          <StatusBadge variant={stock.variant}>
             {stock.label}
-          </span>
+          </StatusBadge>
         </div>
       </div>
     </article>
