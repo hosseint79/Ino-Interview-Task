@@ -47,6 +47,7 @@ export const useContentCardMark = (properties: MarkProperties) => {
         updateSavedMarks(queryClient, contentId, result)
         updateContentMark(queryClient, contentId, result)
       } catch {
+        setOptimistic(isSaved)
         if (removedItem) {
           queryClient.setQueryData<ExploreItem[]>(savedKey, current => {
             if (!current || current.some(item => item.id === contentId))

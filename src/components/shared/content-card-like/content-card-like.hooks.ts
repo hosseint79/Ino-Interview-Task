@@ -56,7 +56,7 @@ export const useContentCardLike = (properties: LikeProperties) => {
       try {
         await mutation.mutateAsync(next, { onSuccess })
       } catch {
-        // useOptimistic returns to the server value when the action fails.
+        setOptimistic(isLiked)
       }
     })
   }
