@@ -20,7 +20,7 @@ const Mark = (properties: MarkProperties) => {
         onClick={toggle}
         className="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
       >
-        <span className={`grid place-items-center rounded-full border border-white/30 bg-slate-900/75 shadow-sm backdrop-blur-sm ${compact ? 'size-6 sm:size-8' : 'size-8'}`}>
+        <span className={`grid place-items-center rounded-full border border-white/30 bg-slate-900/75 shadow-sm ${compact ? 'size-6 sm:size-8' : 'size-8'}`}>
           <BookmarkSimpleIcon
             size={17}
             weight={optimistic.isSaved ? 'fill' : 'regular'}
