@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { mockExploreApi } from '../../../mock/mock-explore-api'
-import type { ExploreQuery } from '../../../mock/explore-types'
+import { mockExploreApi } from '../../mock/mock-explore-api'
+import type { ExploreQuery } from '../../mock/explore-types'
 
 const exploreFeedQuery = (options: ExploreQuery) =>
   mockExploreApi.getExploreFeed(options)

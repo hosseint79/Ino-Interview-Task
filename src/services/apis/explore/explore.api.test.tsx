@@ -2,12 +2,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ExplorePage } from '../../../mock/explore-types'
+import type { ExplorePage } from '../../mock/explore-types'
 import { useExploreFeed } from './explore.api'
 
 const { getExploreFeed } = vi.hoisted(() => ({ getExploreFeed: vi.fn() }))
 
-vi.mock('../../../mock/mock-explore-api', () => ({
+vi.mock('../../mock/mock-explore-api', () => ({
   mockExploreApi: { getExploreFeed },
 }))
 

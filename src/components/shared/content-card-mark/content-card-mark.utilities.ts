@@ -1,5 +1,5 @@
 import type { InfiniteData, QueryClient } from '@tanstack/react-query'
-import type { ExplorePage } from '../../../mock/explore-types'
+import type { ExplorePage } from '../../../services/mock/explore-types'
 
 type MarkResult = Pick<Content, 'saveCount' | 'isSaved'>
 const savedKey = ['explore', 'saved'] as const

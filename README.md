@@ -36,9 +36,16 @@ Open the local Vite URL printed in the terminal (normally
   and category. Search and category filter state are shareable URL parameters
   (`query` and `category`).
 - Optimistic like and save actions with a success path and rollback on failure.
-- Simulated price updates through polling and refetching the content feed
+- Simulated price updates through polling and refetching the content feed.
 - Light and dark themes, accessible named controls, keyboard-native buttons,
+  visible focus states, and reduced-motion-friendly UI.
 - Colocated Storybook stories for the reusable shared components.
+
+## Screenshot
+
+### Explore feed — desktop
+
+![INO Explore feed on desktop](./public/screenshots/explore-desktop.jpg)
 
 ## Architecture
 
@@ -47,20 +54,26 @@ src/
   app/                    # App composition and React Query client
   components/
     explore/              # Feed, search, category filter, pagination
-    shared/               # Reusable cards, controls, states, modal
+    layout/               # Application shell and navigation layout
+    profile/              # Creator/profile presentation
+    shared/               # Shared UI: cards, controls, states, and modal
   contexts/               # Theme and modal UI context
-  mock/                   # Seed data, API contract, in-memory API
-  services/apis/          # React Query hooks and mutation boundaries
+  services/
+    mock/                 # Seed data, API contract, in-memory API
+    apis/                 # React Query hooks and mutation boundaries
+      content/            # Content queries and mutations
+      explore/            # Explore feed query
+      profile-marks/      # Saved-content queries and mutations
   test/                   # Vitest setup
   utilities/              # Debounce and small shared helpers
 ```
 
+`components/shared` is the shared design-system layer: it contains reusable UI
+that is not specific to Explore and keeps its Storybook stories alongside each
+component.
+
 The UI depends on hooks in `src/services/apis`, rather than importing seed data
-directly. `mock/explore-types.ts` defines the `ExploreApi` contract; the
-in-memory implementation is therefore replaceable without rewriting the
-components. An HTTP adapter would implement the same methods, forward the
-provided `AbortSignal` to `fetch`, and translate non-success responses into
-errors.
+directly.
 
 ## State and data flow
 
@@ -76,9 +89,9 @@ results for one filter cannot overwrite another filter's result.
 
 ## Explore behaviour
 
-The search input waits one second after typing before updating the URL and
-requesting new feed data. Category selection immediately updates the same URL
-state. The feed uses TanStack Virtual to keep the DOM small while loading pages
+The search input is debounced before it updates the URL and requests new feed
+data. Category selection immediately updates the same URL state. The feed uses
+TanStack Virtual to keep the DOM small while loading pages
 of 20 items; an intersection observer requests the next page and a visible
 fallback button remains available.
 
@@ -97,16 +110,15 @@ content item rather than rebuilding interaction state for the full feed.
 
 ## Live prices
 
-The mock service updates a small set of prices every five seconds. The feed
-query refetches every ten seconds and renders the latest prices; product cards
-show a restrained direction indicator without changing layout. The mock timer
-is cleared on Vite hot-module disposal.
+The Explore feed refreshes its content list by polling at a configurable
+interval, and the UI renders the latest price data from each response. This is
+a deliberate fit for an Explore experience: price changes are not expected to
+be instantaneous while a user browses the feed, so periodic refetching keeps
+the information current without the complexity of a real-time connection.
 
-This deliberately models polling/refetching rather than a socket subscription.
-Consequently, a price refresh currently returns cloned feed entities instead of
-preserving object identity for unchanged products. A production next step would
-be a normalized product cache plus a subscription with explicit subscribe /
-unsubscribe cleanup, so only the changed product entity is replaced.
+Product cards provide a restrained visual signal when their displayed price
+changes, without shifting the layout. The polling interval can be adjusted to
+match product needs, from a few seconds to a few minutes.
 
 ## Tests
 
@@ -133,17 +145,10 @@ component they document. Global Storybook providers supply React Query, theme,
 and modal context so interactive shared components render in a representative
 environment.
 
-## Accessibility and responsive design
 
-Interactive elements have accessible names and use native controls where
-possible, which provides keyboard operation by default. Focus states are
-visible, motion is reduced when the user requests it, and the grid is designed
-mobile-first before expanding to desktop columns. Loading, empty, and error
-states explain what is happening and offer an appropriate recovery action.
+## AI assistance
 
-## AI assistance disclosure
-
-AI assistance was used for implementation support, test and Storybook setup,
-and documentation drafting. The generated work was reviewed and corrected for
-the current project behaviour; the author owns the final code, trade-offs, and
-submission.
+AI was used selectively as a development assistant for implementation support,
+initial test and Storybook setup, and documentation drafting. The final
+architecture, implementation decisions, and validation of the completed flow
+were reviewed and validated by me.
