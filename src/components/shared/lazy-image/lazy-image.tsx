@@ -10,14 +10,14 @@ const LazyImage = memo((properties: LazyImageProperties) => {
     onError,
     ...imageProperties
   } = properties
-  const imageRef = useRef<HTMLImageElement>(null)
+  const containerRef = useRef<HTMLSpanElement>(null)
   const [shouldLoad, setShouldLoad] = useState(false)
   const [settledSrc, setSettledSrc] = useState<string>()
 
   useEffect(() => {
-    const image = imageRef.current
+    const container = containerRef.current
 
-    if (!image) return
+    if (!container) return
 
     if (!('IntersectionObserver' in window)) {
       setShouldLoad(true)
@@ -34,31 +34,32 @@ const LazyImage = memo((properties: LazyImageProperties) => {
       { rootMargin },
     )
 
-    observer.observe(image)
+    observer.observe(container)
 
     return () => observer.disconnect()
   }, [rootMargin])
 
   return (
-    <>
+    <span ref={containerRef} className="absolute inset-0">
       {settledSrc !== src && (
         <Skeleton className="absolute inset-0 h-full w-full rounded-none" />
       )}
-      <img
-        ref={imageRef}
-        {...imageProperties}
-        src={shouldLoad ? src : undefined}
-        loading="lazy"
-        onLoad={event => {
-          setSettledSrc(src)
-          onLoad?.(event)
-        }}
-        onError={event => {
-          setSettledSrc(src)
-          onError?.(event)
-        }}
-      />
-    </>
+      {shouldLoad && (
+        <img
+          {...imageProperties}
+          src={src}
+          loading="lazy"
+          onLoad={event => {
+            setSettledSrc(src)
+            onLoad?.(event)
+          }}
+          onError={event => {
+            setSettledSrc(src)
+            onError?.(event)
+          }}
+        />
+      )}
+    </span>
   )
 })
 

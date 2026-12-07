@@ -152,7 +152,7 @@ environment.
 
 ## AI assistance
 
-AI was used selectively as a development assistant for implementation support,
-initial test and Storybook setup, and documentation drafting. The final
-architecture, implementation decisions, and validation of the completed flow
-were reviewed and validated by me.
+Codex was used selectively as a development assistant for implementation
+support, initial test and Storybook setup, and documentation drafting. The
+final architecture, implementation decisions, and validation of the completed
+flow were reviewed and validated by me.
