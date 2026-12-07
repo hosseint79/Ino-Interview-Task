@@ -27,6 +27,11 @@ const productTemplates = [
   ['Orbit headphones', 'Ava Audio', 'Tech', 220, '#c6c2d8'],
 ] as const
 
+export const productImages = [
+  '/products-images/mens-shoe-brown.jpg',
+  '/products-images/mens-sneakers.jpg',
+] as const
+
 export const products: Product[] = Array.from({ length: 230 }, (_, index) => {
   const template = productTemplates[index % productTemplates.length]
   const [title, brand, category, price, color] = template
@@ -44,6 +49,7 @@ export const products: Product[] = Array.from({ length: 230 }, (_, index) => {
         ? title
         : `${title} ${Math.floor(index / productTemplates.length) + 1}`,
     brand,
+    imageUrl: productImages[index % productImages.length],
     category,
     price: price + (index % 3) * 7,
     currency: 'USD',

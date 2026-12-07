@@ -12,6 +12,7 @@ declare global {
     id: string
     title: string
     brand: string
+    imageUrl?: string
     category: string
     price: number
     currency: string
