@@ -29,12 +29,12 @@ const ProfileMarksLoading = () => {
 
 const ProfileMarksEmpty = () => {
   return (
-    <div className="relative mt-4 flex flex-col items-center overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary px-5 py-10 text-center sm:py-12">
+    <div className="relative mt-4 flex flex-col items-center overflow-hidden rounded-2xl border border-border-secondary bg-background-secondary px-4 py-6 text-center sm:px-5 sm:py-12">
       <div
         aria-hidden="true"
-        className="relative mb-1 grid h-20 w-20 place-items-center"
+        className="relative mb-1 grid h-16 w-16 place-items-center sm:h-20 sm:w-20"
       >
-        <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-border-secondary bg-background-primary text-primary-500 shadow-soft">
+        <span className="relative grid h-12 w-12 place-items-center rounded-2xl border border-border-secondary bg-background-primary text-primary-500 shadow-soft sm:h-14 sm:w-14">
           <BookmarkSimpleIcon size={27} weight="duotone" />
         </span>
         <SparkleIcon
@@ -43,15 +43,15 @@ const ProfileMarksEmpty = () => {
           className="absolute right-0 top-0 text-warning-500"
         />
       </div>
-      <h3 className="body-md-s mt-3 text-text-primary">
+      <h3 className="body-sm-m mt-2 text-text-primary sm:body-md-s sm:mt-3">
         Your collection starts here
       </h3>
-      <p className="body-sm-r mt-2 max-w-xs text-text-secondary">
+      <p className="body-sm-r mt-2 max-w-xs text-xs text-text-secondary sm:text-sm">
         Save the things you love in Explore and find them here later.
       </p>
       <Link
         to="/explore"
-        className="body-sm-m group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-border-secondary bg-background-primary px-5 text-text-primary shadow-soft transition-colors hover:border-primary-400 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 motion-reduce:transition-none"
+        className="body-sm-m group mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-border-secondary bg-background-primary px-5 text-text-primary shadow-soft transition-colors hover:border-primary-400 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 motion-reduce:transition-none sm:mt-6"
       >
         Explore content{' '}
         <ArrowRightIcon
