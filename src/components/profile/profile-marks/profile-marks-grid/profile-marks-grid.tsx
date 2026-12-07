@@ -16,6 +16,7 @@ const ProfileMarksGrid = (properties: ProfileMarksGridProperties) => {
           contentId={mark.id}
           imageUrl={mark.mediaUrl}
           imageAlt={`${mark.creator.name}: ${mark.caption}`}
+          mediaType={mark.mediaType}
           creatorName={mark.creator.name}
           publishedAt={mark.publishedAt}
           caption={mark.caption}

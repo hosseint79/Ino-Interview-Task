@@ -41,6 +41,7 @@ const ExploreGrid = (properties: ExploreGridProperties) => {
                       contentId={item.id}
                       imageUrl={item.mediaUrl}
                       imageAlt={`${item.creator.name}: ${item.caption}`}
+                      mediaType={item.mediaType}
                       productId={product?.id}
                       creatorName={item.creator.name}
                       publishedAt={item.publishedAt}

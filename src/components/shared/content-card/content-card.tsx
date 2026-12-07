@@ -1,4 +1,4 @@
-import { ImageIcon } from '@phosphor-icons/react'
+import { ImageIcon, PlayCircleIcon } from '@phosphor-icons/react'
 import { memo } from 'react'
 import { useContentModal } from '../../../contexts/content-modal/use-content-modal'
 import { ContentCardPrice } from './content-card-price/content-card-price'
@@ -6,6 +6,7 @@ import type { ContentCardProperties } from './content-card.types'
 import { Like } from '../content-card-like/content-card-like'
 import { Mark } from '../content-card-mark/content-card-mark'
 import { LazyImage } from '../lazy-image/lazy-image'
+import { VideoPlayer } from '../video-player/video-player'
 
 const ContentCard = memo((properties: ContentCardProperties) => {
   const {
@@ -13,6 +14,7 @@ const ContentCard = memo((properties: ContentCardProperties) => {
     contentId,
     imageUrl,
     imageAlt = '',
+    mediaType,
     price,
     currency,
     caption,
@@ -33,7 +35,14 @@ const ContentCard = memo((properties: ContentCardProperties) => {
           aria-label={`View ${caption}`}
           className="absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
         />
-        {imageUrl ? (
+        {imageUrl && mediaType === 'video' ? (
+          <VideoPlayer
+            src={imageUrl}
+            ariaLabel={imageAlt || `Video: ${caption}`}
+            className="absolute inset-0 h-full w-full object-cover"
+            preload="metadata"
+          />
+        ) : imageUrl ? (
           <LazyImage
             src={imageUrl}
             alt={imageAlt}
@@ -57,13 +66,19 @@ const ContentCard = memo((properties: ContentCardProperties) => {
         )}
         <Mark contentId={contentId} isSaved={isSaved} saveCount={saveCount} compact />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-2 sm:p-3">
-          <div className="pointer-events-auto flex w-fit items-center gap-1">
+          <div className="pointer-events-auto flex w-full items-center justify-between gap-1">
             <Like
               contentId={contentId}
               isLiked={isLiked}
               likeCount={likeCount}
               compact
             />
+            {mediaType === 'video' && (
+              <span className="flex min-h-11 min-w-7 items-center justify-center" title="Video">
+                <PlayCircleIcon size={22} weight="fill" aria-hidden="true" />
+                <span className="sr-only">Video content</span>
+              </span>
+            )}
           </div>
           <div className="h-8 sm:h-10">
             <p className="body-xs-r line-clamp-2 whitespace-pre-wrap leading-4 text-white sm:body-sm-r sm:leading-5">

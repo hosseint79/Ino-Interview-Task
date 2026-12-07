@@ -3,7 +3,7 @@ import type { ExploreApi, ExplorePage, ExploreQuery } from './explore-types'
 
 const DEFAULT_PAGE_SIZE = 20
 const REQUEST_DELAY = 1000
-const PRICE_UPDATE_INTERVAL = 10_000
+const PRICE_UPDATE_INTERVAL = 5000
 
 const interactionState = new Map<
   string,

@@ -4,6 +4,7 @@ interface ContentCardProperties {
   productId?: string
   imageUrl?: string
   imageAlt?: string
+  mediaType: Content['mediaType']
   creatorName: string
   avatarUrl?: string
   price?: number

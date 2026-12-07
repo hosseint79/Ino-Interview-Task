@@ -8,7 +8,7 @@ const exploreFeedQuery = (options: ExploreQuery) =>
 export const useExploreFeed = (query: string, category: string) => {
   return useInfiniteQuery({
     queryKey: ['explore', 'feed', query, category],
-    refetchInterval: 30_000,
+    refetchInterval: 10_000,
     initialPageParam: 1,
     queryFn: ({ pageParam, signal }) =>
       exploreFeedQuery({

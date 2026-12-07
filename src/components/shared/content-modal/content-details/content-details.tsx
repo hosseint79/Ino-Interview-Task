@@ -2,22 +2,38 @@ import { Like } from '../../content-card-like/content-card-like'
 import { Mark } from '../../content-card-mark/content-card-mark'
 import { ProductCard } from '../../../shared/product-card/product-card'
 import type { ContentDetailsProperties } from './content-details.types'
+import { VideoPlayer } from '../../../shared/video-player/video-player'
 
 const ContentDetails = (properties: ContentDetailsProperties) => {
   const { item } = properties
-
   return (
     <div
       data-content-id={item.id}
       className="relative min-h-full w-full overflow-hidden text-white"
       style={{ backgroundColor: item.mediaColor }}
     >
-      <img
-        src={item.mediaUrl}
-        alt={`${item.creator.name}: ${item.caption}`}
-        className="absolute inset-0 h-full w-full object-cover"
+      {item.mediaType === 'video' ? (
+        <VideoPlayer
+          src={item.mediaUrl}
+          ariaLabel={`${item.creator.name}: ${item.caption}`}
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          loop
+          muted
+          preload="metadata"
+          interactive
+        />
+      ) : (
+        <img
+          src={item.mediaUrl}
+          alt={`${item.creator.name}: ${item.caption}`}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-black/30"
+        aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-black/30" />
       <Mark
         contentId={item.id}
         isSaved={item.isSaved}
