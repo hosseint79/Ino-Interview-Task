@@ -12,7 +12,7 @@ const interactionState = new Map<
 const livePrices = new Map(products.map(product => [product.id, product.price]))
 let priceIndex = 0
 let priceCursor = 0
-let priceTimer: ReturnType<typeof window.setInterval> | undefined
+let priceTimer: number | undefined
 
 const normalize = (value: string | undefined) =>
   value?.trim().toLocaleLowerCase() ?? ''
